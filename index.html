@@ -4,58 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudoku 3 người</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eceff3;--card:#fff;--ink:#14213d;--mut:#667085;--line:#c9d0dc;--peer:#eef2f9;--same:#dbe6fb;--sel:#c2d4fb;--errbg:#fde4e4;--err:#c62828;--btn:#14213d;--btnink:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#111827;--card:#1b2433;--ink:#e8edf6;--mut:#94a3b8;--line:#35425a;--peer:#222d41;--same:#2c3b5c;--sel:#33477a;--errbg:#4a2326;--err:#ff8a8a;--btn:#e8edf6;--btnink:#14213d}}
+:root{--blue:#2433ff;--blue2:#4b5bff;--yel:#ffe600;--mut:#9aa3ff;--err:#ff2d55;--pel:#ffb8ae}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#02020a;color:#fff;font:22px/1.25 "VT323",ui-monospace,Menlo,Consolas,monospace}
+.px{font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace}
 #app{max-width:520px;margin:0 auto;padding:14px 12px 40px}
-h1{font:700 26px/1.1 Georgia,"Iowan Old Style",serif;margin:6px 0 14px;letter-spacing:-.01em}
-h2{font:700 22px Georgia,serif;margin:0 0 6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
-label{display:block;font-weight:600;margin:10px 0 4px}
-input[type=text],select{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-button{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,.cell:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+h1{margin:6px 0 16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+h1 .px{font-size:24px;color:var(--yel);text-shadow:3px 3px 0 var(--blue)}
+h1 .sub{font-size:30px;color:var(--pel)}
+h1::after{content:"";display:block;width:100%;height:8px;margin-top:6px;background:radial-gradient(circle,var(--pel) 2.5px,transparent 3px) 0 0/20px 8px repeat-x}
+h2{font-size:36px;font-weight:400;color:var(--yel);margin:0 0 6px;line-height:1}
+.card{background:#050514;border:3px solid var(--blue);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 0 16px rgba(36,51,255,.5),inset 0 0 0 3px #000,inset 0 0 0 5px rgba(36,51,255,.55)}
+label{display:block;color:var(--yel);margin:10px 0 4px}
+input[type=text],select{width:100%;padding:6px 14px;font:inherit;font-size:24px;border:3px solid var(--blue);border-radius:14px;background:#000;color:#fff}
+input[type=radio]{accent-color:var(--yel);width:18px;height:18px}
+button{font:inherit;font-size:24px;padding:4px 20px;border-radius:999px;border:3px solid var(--yel);background:var(--yel);color:#000;cursor:pointer;box-shadow:0 4px 0 #a89600;transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #a89600}
+button.ghost{background:transparent;color:var(--yel);border-color:var(--blue);box-shadow:0 4px 0 #101a99}
+button.on{background:var(--yel);color:#000;border-color:var(--yel)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.cell:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .msg{color:var(--err);min-height:1.4em;margin:8px 0 0}
 .or{text-align:center;color:var(--mut);margin:14px 0 2px}
-.code{font:700 32px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em}
+.code{font:26px "Press Start 2P",ui-monospace,monospace;color:var(--yel);letter-spacing:.08em}
 #plist{list-style:none;padding:0;margin:10px 0}
-#plist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-i.dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+#plist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:2px dotted #2a3399}
+i.dot{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none}
 small,.mut{color:var(--mut)}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;font-weight:400}
-.opt input{margin-top:4px}
-.opt b{display:block}
-.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
-#timer{font:700 24px ui-monospace,Menlo,Consolas,monospace}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.chip{display:flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:3px solid var(--blue);border-radius:16px;margin:8px 0;color:#fff}
+.opt input{margin-top:5px}.opt b{display:block;color:var(--yel);font-weight:400;font-size:26px;line-height:1}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+#timer{font:18px "Press Start 2P",ui-monospace,monospace;color:var(--yel)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:6px;padding:0 12px;border:2px solid var(--blue);border-radius:99px;background:#050514}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--mut)}
+.h{display:inline-block;color:var(--err);font-size:30px;line-height:1;margin-right:2px;font-weight:400}.h.lost{color:#2b2b46}
+#hearts.hit .h:not(.lost){animation:beat .45s}
+#banner{background:#3a0013;border:2px solid var(--err);border-radius:14px;padding:4px 12px;margin-bottom:8px}
 .wrap{position:relative;width:100%;max-width:468px;margin:0 auto}
-#grid{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;border:2px solid var(--ink);background:var(--card)}
-.cell{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);font:clamp(19px,5.6vw,29px) Georgia,"Iowan Old Style",serif;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;min-width:0}
-.cell.rb{border-bottom:2px solid var(--ink)}.cell.cb{border-right:2px solid var(--ink)}
-.cell.peer{background:var(--peer)}.cell.same{background:var(--same)}.cell.sel{background:var(--sel)}
-.cell.given{font-weight:700;color:var(--ink)}
-.cell.err{color:var(--err);background:var(--errbg)}
-.n{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font:clamp(8px,2.1vw,12px) system-ui,sans-serif;color:var(--mut)}
+#grid{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;border:4px solid var(--blue2);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 22px rgba(36,51,255,.65)}
+.wrap.hit #grid{animation:hit .5s}
+.cell{display:flex;align-items:center;justify-content:center;border:1px solid #1a2299;font:clamp(13px,4.3vw,22px) "Press Start 2P",ui-monospace,monospace;color:#fff;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;min-width:0}
+.cell.rb{border-bottom:3px solid var(--blue2)}.cell.cb{border-right:3px solid var(--blue2)}
+.cell.peer{background:rgba(36,51,255,.2)}.cell.same{background:rgba(255,230,0,.14)}
+.cell.sel{background:rgba(255,230,0,.22);box-shadow:inset 0 0 0 2px var(--yel)}
+.cell.given{color:var(--yel)}
+.cell.err{background:rgba(255,45,85,.5);color:#fff}
+.cell.pop{animation:pop .4s}.cell.shake{animation:shake .4s}
+.n{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font:clamp(11px,3vw,16px) "VT323",monospace;color:var(--mut)}
 .n b{font-weight:400;display:flex;align-items:center;justify-content:center}
-#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(3px)}
-#ov .big{font:700 110px/1 Georgia,serif}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;background:rgba(0,0,12,.92);border-radius:22px}
+#ov>*{animation:rise .35s both}
+#ov .big{font:100px/1 "Press Start 2P",monospace;color:var(--yel)}
 #ov ul{list-style:none;padding:0;margin:4px 0 8px;text-align:left}
-#ov li{display:flex;align-items:center;gap:8px;padding:2px 0}
-#pad{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:12px auto 6px;max-width:468px}
-#pad button{padding:10px 0;font:600 20px Georgia,serif}
-.tools{display:flex;gap:8px;max-width:468px;margin:0 auto}.tools button{flex:1}
-button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+#ov li{display:flex;align-items:center;gap:8px;padding:1px 0}
+#ov p{margin:0}
+#pad{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:14px auto 8px;max-width:468px}
+#pad button{padding:8px 0;font:16px "Press Start 2P",monospace;border-radius:12px}
+.tools{display:flex;gap:8px;max-width:468px;margin:0 auto}.tools button{flex:1;white-space:nowrap;font-size:22px;padding:4px 8px}
+@keyframes pop{0%{transform:scale(.3);filter:brightness(2.2)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes hit{0%,100%{transform:translateX(0);box-shadow:0 0 22px rgba(36,51,255,.65)}20%{transform:translateX(-7px);box-shadow:0 0 34px var(--err)}40%{transform:translateX(7px)}60%{transform:translateX(-5px);box-shadow:0 0 34px var(--err)}80%{transform:translateX(5px)}}
+@keyframes beat{50%{transform:scale(1.5)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
-<h1>Sudoku 3 người</h1>
+<h1><span class="px">SUDOKU</span><span class="sub">3 người chơi</span></h1>
 
 <section id="home" class="card">
   <label for="name">Tên của bạn</label>
@@ -75,8 +97,8 @@ button.on{background:#2563eb;border-color:#2563eb;color:#fff}
   </div>
   <div class="card">
     <h2>Cài đặt ván</h2>
-    <label class="opt"><input type="radio" name="mode" value="1"><span><b>Cùng giải một bảng</b>Cả 3 người điền chung, mỗi người một màu. Ô sai báo đỏ ngay.</span></label>
-    <label class="opt"><input type="radio" name="mode" value="2"><span><b>Thi đấu</b>Mỗi người một bảng riêng, cùng một đề. Ai điền đúng hết trước thì thắng.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="1"><span><b>Cùng giải một bảng</b>Cả 3 người điền chung, mỗi người một màu. Cả nhóm có chung 3 lượt sai, hết lượt là cả nhóm thua.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="2"><span><b>Thi đấu</b>Mỗi người một bảng riêng, cùng một đề. Mỗi người có 3 lượt sai riêng, sai 3 lần là bị loại. Ai điền đúng hết trước thì thắng.</span></label>
     <label for="diff">Độ khó</label>
     <select id="diff"><option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option></select>
     <div style="margin-top:14px"><button id="start">Bắt đầu</button><p id="wait" class="mut" hidden>Chờ chủ phòng bắt đầu ván…</p></div>
@@ -86,7 +108,9 @@ button.on{background:#2563eb;border-color:#2563eb;color:#fff}
 
 <section id="game" hidden>
   <div class="bar"><div class="chips" id="chips"></div><div id="timer">00:00</div></div>
-  <div class="wrap"><div id="grid" role="grid" aria-label="Bảng Sudoku"></div><div id="ov" hidden></div></div>
+  <div class="hud"><span id="hlabel"></span><span id="hearts" aria-live="polite"></span></div>
+  <div id="banner" hidden></div>
+  <div class="wrap" id="wrap"><div id="grid" role="grid" aria-label="Bảng Sudoku"></div><div id="ov" hidden></div></div>
   <div id="pad"></div>
   <div class="tools"><button id="erase" class="ghost">Xóa ô</button><button id="note" class="ghost">Ghi chú: tắt</button></div>
 </section>
@@ -110,9 +134,9 @@ const firebaseConfig = {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const PC=['#2563eb','#16a34a','#ea580c'];
+const PC=['#35f2d0','#ffa940','#ff8ad8'],MAXW=3;
 const REMOVE={easy:45,medium:51,hard:56};
-let db,rref,code,R=null,off=0,sel=-1,noteMode=false,notes=[],mine=[],gameKey=null,completing=false,lastOv='';
+let db,rref,code,R=null,off=0,sel=-1,noteMode=false,notes=[],mine=[],gameKey=null,completing=false,lastOv='',prev=null,prevLives=null;
 let pid=store.get('sdk_pid');if(!pid){pid='p'+Math.random().toString(36).slice(2,11);store.set('sdk_pid',pid);}
 const now=()=>Date.now()+off;
 const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
@@ -198,19 +222,21 @@ function renderLobby(){
 function start(){
   const c=R.config,b=$('#start');b.disabled=true;b.textContent='Đang tạo đề…';
   setTimeout(()=>{const g=gen(c.diff);
-    rref.update({status:'playing',mode:c.mode,diff:c.diff,puzzle:g.p,solution:g.s,startAt:now()+3500,cells:null,boards:null,winner:null,elapsed:null});
+    rref.update({status:'playing',mode:c.mode,diff:c.diff,puzzle:g.p,solution:g.s,startAt:now()+3500,cells:null,boards:null,winner:null,elapsed:null,wrong:null,wrongs:null,result:null});
     b.disabled=false;b.textContent='Bắt đầu';},30);
 }
-function again(){rref.update({status:'lobby',puzzle:null,solution:null,cells:null,boards:null,winner:null,elapsed:null,startAt:null,mode:null});}
+function again(){rref.update({status:'lobby',puzzle:null,solution:null,cells:null,boards:null,winner:null,elapsed:null,startAt:null,mode:null,wrong:null,wrongs:null,result:null});}
 
 /* ---------- Ván chơi ---------- */
 const given=i=>R.puzzle[i]!=='0';
 function val(i){if(given(i))return +R.puzzle[i];if(R.mode===1)return(R.cells&&R.cells[i]&&R.cells[i].v)||0;return mine[i]||0;}
 const playing=()=>R.status==='playing'&&now()>=R.startAt;
+const wrongs=()=>R.mode===1?(R.wrong||0):((R.wrongs&&R.wrongs[pid])||0);
+const isOut=()=>R.mode===2&&wrongs()>=MAXW;
 const sameUnit=(a,b)=>(a/9|0)===(b/9|0)||a%9===b%9||((a/9|0)/3|0)===((b/9|0)/3|0)&&((a%9)/3|0)===((b%9)/3|0);
 
 function newGame(){
-  gameKey=R.startAt;notes=Array(81).fill(0);sel=-1;noteMode=false;completing=false;lastOv='';
+  gameKey=R.startAt;prev=null;prevLives=null;notes=Array(81).fill(0);sel=-1;noteMode=false;completing=false;lastOv='';
   const b=R.mode===2&&R.boards&&R.boards[pid];
   mine=(b||R.puzzle).split('').map(Number);
   $('#note').textContent='Ghi chú: tắt';$('#note').classList.remove('on');
@@ -226,6 +252,9 @@ function buildPad(){
 }
 const noteHtml=m=>'<div class="n">'+[...Array(9)].map((_,k)=>`<b>${m&(1<<(k+1))?k+1:''}</b>`).join('')+'</div>';
 
+function hit(){
+  for(const id of['wrap','hearts']){const w=$('#'+id);w.classList.remove('hit');void w.offsetWidth;w.classList.add('hit');}
+}
 function renderGame(){
   const cells=$('#grid').children,sv=sel>=0?val(sel):0,ps=R.players||{};
   for(let i=0;i<81;i++){
@@ -233,12 +262,23 @@ function renderGame(){
     if(sel>=0){if(i===sel)x+=' sel';else if(sameUnit(i,sel))x+=' peer';if(sv&&v===sv&&i!==sel)x+=' same';}
     if(g)x+=' given';
     else if(v){
-      if(R.mode===1){if(v!==+R.solution[i])x+=' err';else{const p=ps[R.cells[i].p];col=p?PC[p.color]:'';}}
+      const bad=v!==+R.solution[i];
+      if(bad)x+=' err';
+      else if(R.mode===1){const p=ps[R.cells[i].p];col=p?PC[p.color]:'';}
       else col=ps[pid]?PC[ps[pid].color]:'';
+      if(prev&&prev[i]!==v)x+=bad?' shake':' pop';
     }
     e.className=x;e.style.color=col;
     e.innerHTML=v?v:(notes[i]?noteHtml(notes[i]):'');
   }
+  prev=Array.from({length:81},(_,i)=>val(i));
+  const left=MAXW-Math.min(MAXW,wrongs());
+  $('#hlabel').textContent=R.mode===1?'Mạng chung':'Mạng của bạn';
+  $('#hearts').innerHTML='<b class="h">♥</b>'.repeat(left)+'<b class="h lost">♥</b>'.repeat(MAXW-left);
+  if(prevLives!==null&&left<prevLives)hit();
+  prevLives=left;
+  const bn=$('#banner');
+  if(R.status==='playing'&&isOut()){bn.hidden=false;bn.textContent='Bạn đã hết lượt và bị loại. Chờ ván kết thúc…';}else bn.hidden=true;
   let h='';
   for(const k of Object.keys(ps)){
     let ex='';
@@ -250,18 +290,17 @@ function renderGame(){
 }
 function resultHtml(){
   const ps=R.players||{};let h='';
+  const cnt=k=>{let n=0;for(let i=0;i<81;i++){const c=R.cells&&R.cells[i];if(c&&c.p===k&&c.v===+R.solution[i])n++;}return n;};
   if(R.mode===1){
-    h=`<h2>Cả nhóm đã giải xong</h2><p>Thời gian: <b>${fmt(R.elapsed||0)}</b></p><ul>`;
-    for(const k of Object.keys(ps)){let n=0;for(let i=0;i<81;i++){const c=R.cells&&R.cells[i];if(c&&c.p===k&&c.v===+R.solution[i])n++;}
-      h+=`<li><i class="dot" style="background:${PC[ps[k].color]}"></i>${esc(ps[k].name)}: ${n} ô</li>`;}
-    h+='</ul>';
+    h=R.result==='lose'?`<h2>Hết lượt! Cả nhóm thua</h2><p>Cả nhóm đã sai ${MAXW} lần.</p>`:`<h2>Cả nhóm đã giải xong!</h2><p>Thời gian: <b class="px">${fmt(R.elapsed||0)}</b></p>`;
+    h+='<ul>'+Object.keys(ps).map(k=>`<li><i class="dot" style="background:${PC[ps[k].color]}"></i>${esc(ps[k].name)}: ${cnt(k)} ô đúng</li>`).join('')+'</ul>';
   }else{
     const w=ps[R.winner];
-    h=`<h2>${esc(w?w.name:'Có người')} thắng</h2><p>Thời gian: <b>${fmt(R.elapsed||0)}</b></p><ul>`;
-    for(const k of Object.keys(ps)){if(k===R.winner)continue;
+    h=w?`<h2>${esc(w.name)} thắng!</h2><p>Thời gian: <b class="px">${fmt(R.elapsed||0)}</b></p>`:'<h2>Không ai thắng</h2><p>Cả phòng đều hết lượt sai.</p>';
+    h+='<ul>'+Object.keys(ps).filter(k=>k!==R.winner).map(k=>{
       const b=(R.boards&&R.boards[k])||R.puzzle;let f=0,t=0;for(let i=0;i<81;i++)if(R.puzzle[i]==='0'){t++;if(b[i]!=='0')f++;}
-      h+=`<li><i class="dot" style="background:${PC[ps[k].color]}"></i>${esc(ps[k].name)}: đã điền ${f}/${t} ô</li>`;}
-    h+='</ul>';
+      const w2=(R.wrongs&&R.wrongs[k])||0;
+      return `<li><i class="dot" style="background:${PC[ps[k].color]}"></i>${esc(ps[k].name)}: ${f}/${t} ô${w2>=MAXW?' (bị loại)':''}</li>`;}).join('')+'</ul>';
   }
   h+=R.host===pid?'<button id="again">Ván mới</button>':'<p class="mut">Chờ chủ phòng bắt đầu ván mới…</p>';
   return h+'<button id="leave2" class="ghost">Rời phòng</button>';
@@ -276,26 +315,37 @@ function tick(){
   }else $('#timer').textContent=fmt(R.elapsed||0);
 }
 function setVal(d){
-  if(sel<0||!R||!playing())return;
+  if(sel<0||!R||!playing()||isOut())return;
   const i=sel;if(given(i))return;
   if(R.mode===1){
     const cur=val(i);if(cur&&cur===+R.solution[i])return;
     if(d&&noteMode){if(!cur){notes[i]^=1<<d;renderGame();}return;}
     if(!d){if(cur)rref.child('cells/'+i).remove();else{notes[i]=0;renderGame();}return;}
+    if(d===cur)return;
     notes[i]=0;rref.child('cells/'+i).set({v:d,p:pid});
+    if(d!==+R.solution[i])rref.child('wrong').transaction(n=>(n||0)+1,(e,ok,snap)=>{
+      if(ok&&snap.val()>=MAXW)rref.update({status:'done',result:'lose',elapsed:now()-R.startAt});});
   }else{
     if(d&&noteMode){if(!mine[i]){notes[i]^=1<<d;renderGame();}return;}
+    if(d&&d===mine[i])return;
     mine[i]=d;if(d)notes[i]=0;
     rref.child('boards/'+pid).set(mine.join(''));
+    if(d&&d!==+R.solution[i])rref.child('wrongs/'+pid).set(wrongs()+1);
     if(mine.join('')===R.solution)
-      rref.child('winner').transaction(w=>w?undefined:pid,(e,ok)=>{if(ok)rref.update({status:'done',elapsed:now()-R.startAt});});
+      rref.child('winner').transaction(w=>w?undefined:pid,(e,ok)=>{if(ok)rref.update({status:'done',result:'win',elapsed:now()-R.startAt});});
     renderGame();
   }
 }
 function checkDone(){
-  if(R.status!=='playing'||R.mode!==1||completing||now()<R.startAt)return;
-  for(let i=0;i<81;i++)if(val(i)!==+R.solution[i])return;
-  completing=true;rref.update({status:'done',elapsed:now()-R.startAt});
+  if(R.status!=='playing'||completing||now()<R.startAt)return;
+  if(R.mode===1){
+    if((R.wrong||0)>=MAXW){completing=true;rref.update({status:'done',result:'lose',elapsed:now()-R.startAt});return;}
+    for(let i=0;i<81;i++)if(val(i)!==+R.solution[i])return;
+    completing=true;rref.update({status:'done',result:'win',elapsed:now()-R.startAt});
+  }else{
+    const ks=Object.keys(R.players||{});
+    if(ks.length&&ks.every(k=>((R.wrongs&&R.wrongs[k])||0)>=MAXW)){completing=true;rref.update({status:'done',result:'none',elapsed:now()-R.startAt});}
+  }
 }
 function toggleNote(){noteMode=!noteMode;$('#note').textContent='Ghi chú: '+(noteMode?'bật':'tắt');$('#note').classList.toggle('on',noteMode);}
 
