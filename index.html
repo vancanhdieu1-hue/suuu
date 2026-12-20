@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sudoku 3 người</title>
+<title>Master Sudoku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@ body{margin:0;background:#02020a;color:#fff;font:22px/1.25 "VT323",ui-monospace,
 .px{font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace}
 #app{max-width:520px;margin:0 auto;padding:14px 12px 40px}
 h1{margin:6px 0 16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
-h1 .px{font-size:24px;color:var(--yel);text-shadow:3px 3px 0 var(--blue)}
+h1 .px{font-size:20px;color:var(--yel);text-shadow:3px 3px 0 var(--blue)}
 h1 .sub{font-size:30px;color:var(--pel)}
 h1::after{content:"";display:block;width:100%;height:8px;margin-top:6px;background:radial-gradient(circle,var(--pel) 2.5px,transparent 3px) 0 0/20px 8px repeat-x}
 h2{font-size:36px;font-weight:400;color:var(--yel);margin:0 0 6px;line-height:1}
@@ -80,7 +80,7 @@ small,.mut{color:var(--mut)}
 .cell{position:relative}
 .st{position:absolute;top:0;right:2px;font-style:normal;font-size:clamp(10px,2.8vw,15px);line-height:1;color:#ffd400;text-shadow:0 0 6px rgba(255,212,0,.8);pointer-events:none}
 #combo{margin-left:auto;color:var(--yel);white-space:nowrap}
-#prog{display:grid;gap:4px;margin-bottom:8px}
+#prog{display:grid;gap:4px;margin-bottom:8px;max-height:116px;overflow:auto}
 .pr{display:flex;align-items:center;gap:8px}
 .pr span{width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pb{flex:1;height:12px;border:2px solid var(--blue);border-radius:99px;overflow:hidden;background:#000}
@@ -158,7 +158,7 @@ html:is([data-theme=sky],[data-theme=party]) .tt{border:3px solid var(--ink);bac
 </head>
 <body>
 <div id="app">
-<div class="top"><h1><span class="px">SUDOKU</span><span class="sub">3 người chơi</span></h1><button id="theme" class="ghost" type="button"></button></div>
+<div class="top"><h1><span class="px">MASTER SUDOKU</span></h1><button id="theme" class="ghost" type="button"></button></div>
 
 <section id="home" class="card">
   <label for="name">Tên của bạn</label>
@@ -178,14 +178,17 @@ html:is([data-theme=sky],[data-theme=party]) .tt{border:3px solid var(--ink);bac
   </div>
   <div class="card">
     <h2>Cài đặt ván</h2>
-    <label class="opt"><input type="radio" name="mode" value="1"><span><b>Cùng giải một bảng</b>Cả 3 người điền chung, mỗi người một màu. Mỗi người có 5 lượt sai riêng, khi có 2 người hết lượt thì cả nhóm thua.</span></label>
-    <label class="opt"><input type="radio" name="mode" value="2"><span><b>Thi đấu</b>Mỗi người một bảng riêng, cùng một đề. Mỗi người có 3 lượt sai riêng, sai 3 lần là bị loại. Ai điền đúng hết trước thì thắng.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="1"><span><b>Cùng giải một bảng (tối đa 3 người)</b>Điền chung một bảng, mỗi người một màu và có 5 lượt sai riêng. Hơn một nửa số người hết lượt thì cả nhóm thua.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="2"><span><b>Thi đấu (tối đa 3 người)</b>Mỗi người một bảng riêng, cùng một đề, 3 lượt sai riêng. Ai điền đúng hết trước thì thắng.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="3"><span><b>Thi đấu nhiều người</b>Không giới hạn số người. Luật như thi đấu: mỗi người một bảng riêng, ai xong trước thắng ván.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="4"><span><b>Cùng giải nhiều người</b>Không giới hạn số người, cùng điền một bảng. Luật như cùng giải, kể cả combo và ô thưởng.</span></label>
+    <small id="capnote" hidden>Phòng đang có hơn 3 người nên chỉ chọn được hai chế độ nhiều người.</small>
     <label for="diff">Độ khó</label>
     <select id="diff"><option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option></select>
     <details><summary>Luật chơi</summary><ul>
       <li>Mọi chế độ: +10 điểm mỗi ô đúng, +20 khi hoàn thành một hàng, cột hoặc khối. Chơi 2 ván, tổng điểm cao nhất thắng cả phòng.</li>
-      <li>Cùng giải: mỗi người 5 lượt sai, 2 người hết lượt thì cả nhóm thua. Cả nhóm điền đúng liên tiếp 3 ô thì người hết lượt được hồi 1 tim. Ô có ★ điền đúng được cả nhóm +1 tim. Cả nhóm thắng thì mỗi người +50 điểm.</li>
-      <li>Thi đấu: mỗi người 3 lượt sai, sai 3 lần là bị loại. Ai điền đúng hết trước được +100 điểm. Thanh tiến độ cho biết ai đang dẫn, không hiện số.</li></ul></details>
+      <li>Cùng giải (chế độ 1 và nhiều người): mỗi người 5 lượt sai, hơn một nửa số người hết lượt thì cả nhóm thua (phòng 3 người: 2 người). Cả nhóm điền đúng liên tiếp 3 ô thì người hết lượt được hồi 1 tim. Ô có ★ điền đúng được cả nhóm +1 tim. Cả nhóm thắng thì mỗi người +50 điểm.</li>
+      <li>Thi đấu (chế độ 2 và nhiều người): mỗi người 3 lượt sai, sai 3 lần là bị loại. Ai điền đúng hết trước được +100 điểm. Thanh tiến độ cho biết ai đang dẫn, không hiện số.</li></ul></details>
     <div style="margin-top:14px"><button id="start">Bắt đầu</button><p id="wait" class="mut" hidden>Chờ chủ phòng bắt đầu ván…</p></div>
   </div>
   <button id="leave" class="ghost">Rời phòng</button>
@@ -221,10 +224,10 @@ const firebaseConfig = {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const PCS={arcade:['#35f2d0','#ffa940','#ff8ad8'],sky:['#1e88e5','#e91e8c','#2e9e3e'],party:['#e6479a','#7e57c2','#12a4a4']},THEMES={arcade:'Arcade',sky:'Bầu trời',party:'Tiệc hồng'},ORDER=Object.keys(THEMES),ROUNDS=2;
+const PCS={arcade:['#35f2d0','#ffa940','#ff8ad8','#9be564','#b69bff','#7ec8ff','#ffc9a0','#e0a0ff'],sky:['#1e88e5','#e91e8c','#2e9e3e','#fb8c00','#8e24aa','#00897b','#6d4c41','#546e7a'],party:['#e6479a','#7e57c2','#12a4a4','#f57c00','#3f7fd9','#7cb342','#c2185b','#8d6e63']},THEMES={arcade:'Arcade',sky:'Bầu trời',party:'Tiệc hồng'},ORDER=Object.keys(THEMES),ROUNDS=2;
 const PC=[...PCS.arcade];
 let theme=store.get('sdk_theme');if(!THEMES[theme])theme='arcade';
-function applyTheme(){document.documentElement.dataset.theme=theme;PC.splice(0,3,...PCS[theme]);$('#theme').textContent='Giao diện: '+THEMES[theme];}
+function applyTheme(){document.documentElement.dataset.theme=theme;PC.splice(0,8,...PCS[theme]);$('#theme').textContent='Giao diện: '+THEMES[theme];}
 const REMOVE={easy:45,medium:51,hard:56};
 let db,rref,code,R=null,off=0,sel=-1,noteMode=false,notes=[],mine=[],gameKey=null,completing=false,lastOv='',prev=null,prevLives=null;
 let pid=store.get('sdk_pid');if(!pid){pid='p'+Math.random().toString(36).slice(2,11);store.set('sdk_pid',pid);}
@@ -276,13 +279,14 @@ async function join(c){
   const n=getName();if(!n)return;c=String(c).trim().toUpperCase();msg('');
   try{
     const r=db.ref('rooms/'+c);
-    if(!(await r.once('value')).exists()){msg('Không tìm thấy phòng '+c+'.');return;}
+    const sn=await r.once('value');if(!sn.exists()){msg('Không tìm thấy phòng '+c+'.');return;}
+    const cap=((sn.val().config||{}).mode||1)>=3?1e9:3;
     const res=await r.child('players').transaction(cur=>{cur=cur||{};
       if(cur[pid]){cur[pid].name=n;return cur;}
-      const k=Object.keys(cur);if(k.length>=3)return;
+      const k=Object.keys(cur);if(k.length>=cap)return;
       const used=k.map(x=>cur[x].color);
-      cur[pid]={name:n,color:[0,1,2].find(x=>!used.includes(x)),t:Date.now()};return cur;});
-    if(!res.committed){msg('Phòng đã đủ 3 người.');return;}
+      const fc=[0,1,2,3,4,5,6,7].find(x=>!used.includes(x));cur[pid]={name:n,color:fc===undefined?k.length%8:fc,t:Date.now()};return cur;});
+    if(!res.committed){msg('Phòng đã đủ người (chế độ này tối đa 3 người).');return;}
     if(rref)rref.off();
     code=c;rref=r;history.replaceState(null,'','#'+c);rref.on('value',onData);
   }catch(e){msg('Lỗi kết nối: '+e.message);}
@@ -304,8 +308,9 @@ function renderLobby(){
   $('#roomCode').textContent=code;
   const ps=R.players||{},ks=Object.keys(ps),host=R.host===pid,c=R.config||{mode:1,diff:'medium'};
   $('#plist').innerHTML=ks.map(k=>`<li><i class="dot" style="background:${PC[ps[k].color]}"></i><span>${esc(ps[k].name)}</span>${k===R.host?'<small>chủ phòng</small>':''}${k===pid?'<small>bạn</small>':''}</li>`).join('');
-  $('#count').textContent=ks.length+'/3 người trong phòng';
-  document.querySelectorAll('input[name=mode]').forEach(x=>{x.checked=+x.value===c.mode;x.disabled=!host;});
+  $('#count').textContent=ks.length+((c.mode||1)>=3?'':'/3')+' người trong phòng';
+  document.querySelectorAll('input[name=mode]').forEach(x=>{x.checked=+x.value===c.mode;x.disabled=!host||(+x.value<=2&&ks.length>3);});
+  $('#capnote').hidden=ks.length<=3;
   $('#diff').value=c.diff;$('#diff').disabled=!host;
   $('#start').hidden=!host;$('#wait').hidden=host;
 }
@@ -315,7 +320,7 @@ function startGame(round){
   setTimeout(()=>{const g=gen(c.diff);
     const emp=[];for(let i=0;i<81;i++)if(g.p[i]==='0')emp.push(i);
     emp.sort(()=>Math.random()-.5);
-    const u={status:'playing',round,mode:c.mode,diff:c.diff,puzzle:g.p,solution:g.s,startAt:now()+3500,cells:null,boards:null,winner:null,elapsed:null,wrongs:null,outAt:null,loser:null,result:null,streak:null,starClaim:null,stars:c.mode===1?emp.slice(0,4).sort((a,b)=>a-b).join(','):null};
+    const u={status:'playing',round,mode:c.mode,diff:c.diff,puzzle:g.p,solution:g.s,startAt:now()+3500,cells:null,boards:null,winner:null,elapsed:null,wrongs:null,outAt:null,loser:null,result:null,streak:null,starClaim:null,stars:(c.mode===1||c.mode===4)?emp.slice(0,4+Math.floor(Object.keys(R.players||{}).length/4)).sort((a,b)=>a-b).join(','):null};
     if(round===1){u.scores=null;u.base=null;}else u.base=R.scores||{};
     rref.update(u);b.disabled=false;b.textContent='Bắt đầu';},30);
 }
@@ -324,13 +329,14 @@ function again(){rref.update({status:'lobby',puzzle:null,solution:null,cells:nul
 
 /* ---------- Ván chơi ---------- */
 const given=i=>R.puzzle[i]!=='0';
-function val(i){if(given(i))return +R.puzzle[i];if(R.mode===1)return(R.cells&&R.cells[i]&&R.cells[i].v)||0;return mine[i]||0;}
+function val(i){if(given(i))return +R.puzzle[i];if(COOP())return(R.cells&&R.cells[i]&&R.cells[i].v)||0;return mine[i]||0;}
 const playing=()=>R.status==='playing'&&now()>=R.startAt;
 const wrongs=()=>(R.wrongs&&R.wrongs[pid])||0;
-const maxW=()=>R.mode===1?5:3;
+const COOP=()=>R.mode===1||R.mode===4;
+const maxW=()=>COOP()?5:3;
 const isOut=()=>wrongs()>=maxW();
 const outList=()=>Object.keys(R.players||{}).filter(k=>((R.wrongs&&R.wrongs[k])||0)>=maxW());
-const needOut=()=>Math.min(2,Object.keys(R.players||{}).length);
+const needOut=()=>Math.floor(Object.keys(R.players||{}).length/2)+1;
 let prevUnits=null,cele={},prevW=null,prevStars=0,prevSc=null,bumpUntil={};
 const UNITS=[];
 for(let r=0;r<9;r++)UNITS.push({t:'Hàng',n:r+1,c:[...Array(9)].map((_,k)=>r*9+k)});
@@ -347,7 +353,7 @@ const sameUnit=(a,b)=>(a/9|0)===(b/9|0)||a%9===b%9||((a/9|0)/3|0)===((b/9|0)/3|0
 
 function newGame(){
   gameKey=R.startAt;prev=null;prevLives=null;prevUnits=null;cele={};prevW=null;prevStars=0;prevSc=null;bumpUntil={};document.querySelectorAll('.float').forEach(x=>x.remove());notes=Array(81).fill(0);sel=-1;noteMode=false;completing=false;lastOv='';
-  const b=R.mode===2&&R.boards&&R.boards[pid];
+  const b=!COOP()&&R.boards&&R.boards[pid];
   mine=(b||R.puzzle).split('').map(Number);
   $('#note').textContent='Ghi chú: tắt';$('#note').classList.remove('on');
 }
@@ -377,7 +383,7 @@ function renderGame(){
     else if(v){
       const bad=v!==+R.solution[i];
       if(bad)x+=' err';
-      else if(R.mode===1){const p=ps[R.cells[i].p];col=p?PC[p.color]:'';}
+      else if(COOP()){const p=ps[R.cells[i].p];col=p?PC[p.color]:'';}
       else col=ps[pid]?PC[ps[pid].color]:'';
       if(prev&&prev[i]!==v)x+=bad?' shake':' pop';
     }
@@ -391,18 +397,18 @@ function renderGame(){
   $('#hearts').innerHTML='<b class="h">♥</b>'.repeat(left)+'<b class="h lost">♥</b>'.repeat(mw-left);
   if(prevLives!==null&&left<prevLives)hit();
   prevLives=left;
-  if(R.mode===1){const st=Math.min(3,R.streak||0);$('#combo').textContent='Combo '+'◆'.repeat(st)+'◇'.repeat(3-st);}else $('#combo').textContent='';
+  if(COOP()){const st=Math.min(3,R.streak||0);$('#combo').textContent='Combo '+'◆'.repeat(st)+'◇'.repeat(3-st);}else $('#combo').textContent='';
   const cl=Object.values(claimed).filter(Boolean).length;
-  if(prevW&&R.mode===1){
+  if(prevW&&COOP()){
     for(const k of Object.keys(ps))if((prevW[k]||0)>=mw&&(w[k]||0)<mw)toast(ps[k].name+' được hồi sinh và chơi lại được!');
     if(cl>prevStars)toast('★ Ô thưởng! Cả nhóm được +1 tim');
   }
   prevW={...w};prevStars=cl;
   const bn=$('#banner');
   if(R.status==='playing'&&isOut()){bn.hidden=false;
-    bn.textContent=R.mode===1?`Bạn đã hết lượt sai nên chưa điền được. Cả nhóm điền đúng liên tiếp 3 ô để cứu bạn! (Cả nhóm thua nếu có thêm ${Math.max(1,needOut()-outList().length)} người nữa hết lượt.)`:'Bạn đã hết lượt và bị loại. Chờ ván kết thúc…';}else bn.hidden=true;
+    bn.textContent=COOP()?`Bạn đã hết lượt sai nên chưa điền được. Cả nhóm điền đúng liên tiếp 3 ô để cứu bạn! (Cả nhóm thua nếu có thêm ${Math.max(1,needOut()-outList().length)} người nữa hết lượt.)`:'Bạn đã hết lượt và bị loại. Chờ ván kết thúc…';}else bn.hidden=true;
   const pr=$('#prog');
-  if(R.mode===2){
+  if(!COOP()){
     let t=0;for(let i=0;i<81;i++)if(R.puzzle[i]==='0')t++;
     pr.hidden=false;
     pr.innerHTML=Object.keys(ps).map(k=>{const b=k===pid?mine.join(''):((R.boards&&R.boards[k])||R.puzzle);let f=0;
@@ -413,7 +419,7 @@ function renderGame(){
   prevSc={...sc};
   let h='';
   for(const k of Object.keys(ps)){
-    const lf=mw-Math.min(mw,w[k]||0),ex=R.mode===1?` <small>${lf}♥</small>`:'';
+    const lf=mw-Math.min(mw,w[k]||0),ex=COOP()?` <small>${lf}♥</small>`:'';
     h+=`<span class="chip"><i class="dot" style="background:${PC[ps[k].color]}"></i>${esc(ps[k].name)}${k===pid?' (bạn)':''}${ex} <b class="sc${bumpUntil[k]>tn?' bump':''}">${sc[k]||0}</b></span>`;
   }
   $('#chips').innerHTML=h;
@@ -424,9 +430,9 @@ function resultHtml(){
   const cnt=k=>{let n=0;for(let i=0;i<81;i++){const c=R.cells&&R.cells[i];if(c&&c.p===k&&c.v===+R.solution[i])n++;}return n;};
   const wr=k=>(R.wrongs&&R.wrongs[k])||0;
   let h='',detail;
-  if(R.mode===1){
+  if(COOP()){
     if(R.result==='lose'){const l=ps[R.loser];
-      h=`<h2>Hết lượt! Cả nhóm thua</h2><p>${l?esc(l.name)+' là người làm cả nhóm thua':'Đã có 2 người hết lượt sai'} (hết ${maxW()} lượt sai).</p>`;}
+      h=`<h2>Hết lượt! Cả nhóm thua</h2><p>${l?esc(l.name)+' là người làm cả nhóm thua':'Đã đủ số người hết lượt sai'} (hết ${maxW()} lượt sai).</p>`;}
     else h=`<h2>Cả nhóm đã giải xong!</h2><p>Thời gian: <b class="px">${fmt(R.elapsed||0)}</b> · mỗi người +50 điểm</p>`;
     detail=k=>`${cnt(k)} ô đúng · sai ${wr(k)}/${maxW()}${k===R.loser&&R.result==='lose'?' ✖':''}`;
   }else{
@@ -454,7 +460,7 @@ function tick(){
 function onCorrect(i){
   const done=UNITS.filter(u=>u.c.includes(i)&&unitDone(u)),pts=10+done.length*20;
   floatAtCell(i,'+'+pts);addScore(pts);
-  if(R.mode===1){
+  if(COOP()){
     if(starSet().has(i)&&!(R.starClaim&&R.starClaim[i]))
       rref.child('starClaim/'+i).transaction(c=>c?undefined:pid,(e,ok)=>{if(ok)starBonus();});
     rref.child('streak').transaction(n=>(n||0)+1,(e,ok,sn)=>{if(ok&&sn.val()>=3)tryRevive();});
@@ -473,7 +479,7 @@ function tryRevive(){
 function setVal(d){
   if(sel<0||!R||!playing()||isOut())return;
   const i=sel;if(given(i))return;
-  if(R.mode===1){
+  if(COOP()){
     const cur=val(i);if(cur&&cur===+R.solution[i])return;
     if(d&&noteMode){if(!cur){notes[i]^=1<<d;renderGame();}return;}
     if(!d){if(cur)rref.child('cells/'+i).remove();else{notes[i]=0;renderGame();}return;}
@@ -498,12 +504,12 @@ function finish(result,extra){
   rref.child('result').transaction(r=>r?undefined:result,(e,ok)=>{
     if(!ok)return;
     rref.update(Object.assign({status:'done',elapsed:now()-R.startAt},extra||{}));
-    if(result==='win'&&R.mode===1)rref.child('scores').transaction(cur=>{cur=cur||{};for(const k of Object.keys(R.players||{}))cur[k]=(cur[k]||0)+50;return cur;});
+    if(result==='win'&&COOP())rref.child('scores').transaction(cur=>{cur=cur||{};for(const k of Object.keys(R.players||{}))cur[k]=(cur[k]||0)+50;return cur;});
   });
 }
 function checkDone(){
   if(R.status!=='playing'||completing||now()<R.startAt)return;
-  if(R.mode===1){
+  if(COOP()){
     const o=outList();
     if(o.length&&o.length>=needOut()){const ot=R.outAt||{};o.sort((a,b)=>(ot[b]||0)-(ot[a]||0));finish('lose',{loser:o[0]});return;}
     for(let i=0;i<81;i++)if(val(i)!==+R.solution[i])return;
