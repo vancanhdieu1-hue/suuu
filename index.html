@@ -333,6 +333,80 @@ html[data-theme=memory] .tools button{font-size:16px;border-radius:0;background:
 html[data-theme=memory] .tools button.on{background:linear-gradient(180deg,#F0CB7A,#D6A042);color:#1d1507;border-color:transparent}
 html[data-theme=memory] .float{font:700 22px Lora,serif;color:var(--red);text-shadow:0 0 3px var(--cream),0 0 3px var(--cream),0 0 3px var(--cream)}
 html[data-theme=memory] .tt{border:1px solid var(--gold);background:var(--night);color:var(--cream);font-weight:700;border-radius:10px}
+
+/* ===== Giao diện "Đồng mall core" (ảnh bạn bè, không cắt ảnh) ===== */
+.mallwall,.mallpic{display:none}
+html[data-theme=mall]{--ink:#3B2A22;--paper:#FFFDF8;--cream:#FFF6E6;--lamp:#FFC76B;--coral:#E8604C;--sage:#3F7A5B;--turq:#1B7F79;--line:#E6D5BA;--mut:#7A6354}
+html[data-theme=mall] body{background:#FFF1DA;color:var(--ink);font:500 18px/1.35 "Baloo 2",system-ui,sans-serif}
+html[data-theme=mall] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-conic-gradient(#FFE6C6 0 25%,#FFF6E8 0 50%) 0 0/64px 64px}
+html[data-theme=mall] body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:26px;z-index:-1;pointer-events:none;border-top:3px solid var(--ink);background:repeating-conic-gradient(#3B2A22 0 25%,#FFF6E6 0 50%) 0 0/26px 26px}
+html[data-theme=mall] #app{padding-top:0;padding-bottom:56px}
+html[data-theme=mall] .top{margin:0 -12px 26px;padding:10px 14px 12px;gap:6px 8px;justify-content:space-between;min-height:56px;align-items:center;position:relative;background:repeating-linear-gradient(90deg,#E8604C 0 26px,#FFF6E6 26px 52px)}
+html[data-theme=mall] .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;filter:drop-shadow(0 3px 0 #3B2A22);background:radial-gradient(circle 13px at 13px 0,#E8604C 98%,transparent) 0 0/52px 12px repeat-x,radial-gradient(circle 13px at 39px 0,#FFF6E6 98%,transparent) 0 0/52px 12px repeat-x}
+html[data-theme=mall] h1{margin:0;flex:0 1 auto;background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:0 16px;box-shadow:0 3px 0 var(--ink)}
+html[data-theme=mall] h1::after{display:none}
+html[data-theme=mall] h1 .px{font:800 22px "Baloo 2",sans-serif;letter-spacing:.04em;color:var(--ink);text-shadow:none}
+html[data-theme=mall] #theme{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);font:700 15px "Baloo 2",sans-serif;padding:0 12px;margin:0}
+html[data-theme=mall] .mallwall{display:block;margin-bottom:12px}
+html[data-theme=mall] .malltag{text-align:center;font:800 15px "Baloo 2",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+html[data-theme=mall] .mallcol{columns:2;column-gap:12px}
+html[data-theme=mall] .mallcol img{display:block;width:100%;height:auto;break-inside:avoid;margin:0 0 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--ink)}
+html[data-theme=mall] .mallcol img:nth-child(odd){transform:rotate(-1deg)}
+html[data-theme=mall] .mallcol img:nth-child(even){transform:rotate(1deg)}
+html[data-theme=mall] .mallpic{display:block;position:relative;margin:0 0 12px;height:220px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#2B211B;box-shadow:0 5px 0 var(--ink)}
+html[data-theme=mall] .mallpic[data-o=l]{height:auto;aspect-ratio:4/3;max-height:320px}
+html[data-theme=mall] .mallpic[data-o=p]{height:320px}
+html[data-theme=mall] .mallpic .bk{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);object-fit:cover;filter:blur(16px) brightness(.8) saturate(1.1)}
+html[data-theme=mall] .mallpic .fg{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+html[data-theme=mall] img.scene{display:none}
+html[data-theme=mall] .card{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink)}
+html[data-theme=mall] h2{font:800 26px "Baloo 2",sans-serif;color:var(--coral)}
+html[data-theme=mall] label{color:var(--ink);font-weight:700}
+html[data-theme=mall] input[type=text],html[data-theme=mall] select{font:500 18px "Baloo 2",sans-serif;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px}
+html[data-theme=mall] input[type=radio]{accent-color:var(--coral)}
+html[data-theme=mall] button{font:700 18px "Baloo 2",sans-serif;padding:3px 20px;background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink)}
+html[data-theme=mall] button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+html[data-theme=mall] button.ghost{background:var(--paper);color:var(--ink)}
+html[data-theme=mall] button.on{background:var(--sage);color:#fff}
+html[data-theme=mall] button:focus-visible,html[data-theme=mall] .cell:focus-visible,html[data-theme=mall] input:focus-visible,html[data-theme=mall] select:focus-visible{outline:3px solid #2FA39B;outline-offset:2px}
+html[data-theme=mall] .msg{color:#B3261E;font-weight:700}
+html[data-theme=mall] .or,html[data-theme=mall] small,html[data-theme=mall] .mut{color:var(--mut)}
+html[data-theme=mall] .code{font:800 32px "Baloo 2",sans-serif;color:var(--coral);letter-spacing:.12em}
+html[data-theme=mall] #plist li{border-bottom:2px dashed var(--line)}
+html[data-theme=mall] i.dot{border:2px solid var(--ink)}
+html[data-theme=mall] .opt{border:3px solid var(--line);border-radius:16px;background:#FFFAF0;color:var(--ink)}
+html[data-theme=mall] .opt b{color:var(--turq);font:800 20px "Baloo 2",sans-serif}
+html[data-theme=mall] details summary{color:var(--coral);font-weight:700}
+html[data-theme=mall] .chip{background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700}
+html[data-theme=mall] .sc{font:800 16px "Baloo 2",sans-serif;color:var(--coral)}
+html[data-theme=mall] #timer{font:800 22px "Baloo 2",sans-serif;background:var(--lamp);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:0 14px;box-shadow:0 3px 0 var(--ink)}
+html[data-theme=mall] .hud,html[data-theme=mall] #prog{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:6px 12px}
+html[data-theme=mall] #combo{color:var(--turq);font-weight:700}
+html[data-theme=mall] .h{color:var(--coral);font-size:28px}
+html[data-theme=mall] .h.lost{color:#E3D3BC}
+html[data-theme=mall] .pr{color:var(--ink)}
+html[data-theme=mall] .pb{background:#fff;border:2.5px solid var(--ink);border-radius:99px}
+html[data-theme=mall] .pb i{border-radius:99px}
+html[data-theme=mall] #banner{background:#FFE1D8;border:3px solid var(--coral);color:#7A2318;border-radius:14px}
+html[data-theme=mall] #grid{background:var(--paper);border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink)}
+html[data-theme=mall] .cell{font:700 clamp(18px,5.6vw,26px) "Baloo 2",system-ui,sans-serif;color:var(--ink);border:1px solid var(--line)}
+html[data-theme=mall] .cell.rb{border-bottom:3px solid var(--ink)}
+html[data-theme=mall] .cell.cb{border-right:3px solid var(--ink)}
+html[data-theme=mall] .cell.peer{background:#FFF0D6}
+html[data-theme=mall] .cell.same{background:#FFE2A8}
+html[data-theme=mall] .cell.sel{background:var(--lamp);box-shadow:inset 0 0 0 3px var(--ink)}
+html[data-theme=mall] .cell.given{color:var(--ink);font-weight:800}
+html[data-theme=mall] .cell.err{background:#FFC9BE;color:#B3261E}
+html[data-theme=mall] .st{color:#E08A00;text-shadow:none}
+html[data-theme=mall] .n{font:600 clamp(10px,2.8vw,14px) "Baloo 2",sans-serif;color:var(--mut)}
+html[data-theme=mall] #ov{background:rgba(255,253,248,.96);color:var(--ink);border-radius:16px}
+html[data-theme=mall] #ov .big{font:800 110px/1 "Baloo 2",sans-serif;color:var(--coral)}
+html[data-theme=mall] #pad button{font:800 22px "Baloo 2",sans-serif;padding:3px 0;border-radius:12px}
+html[data-theme=mall] .tools button{background:var(--paper);color:var(--ink);font-size:17px}
+html[data-theme=mall] .tools button.on{background:var(--sage);color:#fff}
+html[data-theme=mall] #gift small{color:var(--ink)}
+html[data-theme=mall] .float{font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink)}
+html[data-theme=mall] .tt{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;border-radius:14px}
 </style>
 </head>
 <body>
@@ -343,6 +417,7 @@ html[data-theme=memory] .tt{border:1px solid var(--gold);background:var(--night)
 
 <section id="home" class="card">
   <img class="scene" data-src="can-canh.jpg" alt="Ngôi nhà ngói đỏ" onerror="this.style.display='none'">
+  <div class="mallwall"><div class="malltag">✦ đồng mall core ✦</div><div class="mallcol"><img data-src="voi-rung.jpg" alt="Nhóm bạn chụp ảnh cùng chú voi trong rừng" onerror="this.style.display='none'"><img data-src="ban-cong.jpg" alt="Nhóm bạn trên ban công căn nhà cổ" onerror="this.style.display='none'"><img data-src="hoi-an.jpg" alt="Nhóm bạn ở quán cà phê Hội An" onerror="this.style.display='none'"><img data-src="quan-cafe.jpg" alt="Nhóm bạn ở quán cà phê" onerror="this.style.display='none'"></div></div>
   <label for="name">Tên của bạn</label>
   <input id="name" type="text" maxlength="14" autocomplete="nickname" placeholder="Ví dụ: Lan">
   <div class="row" style="margin-top:14px"><button id="create">Tạo phòng mới</button></div>
@@ -353,6 +428,7 @@ html[data-theme=memory] .tt{border:1px solid var(--gold);background:var(--night)
 
 <section id="lobby" hidden>
   <img class="scene" data-src="can-canh.jpg" alt="Ngôi nhà ngói đỏ" onerror="this.style.display='none'">
+  <div class="mallwall"><div class="malltag">✦ đồng mall core ✦</div><div class="mallcol"><img data-src="voi-rung.jpg" alt="Nhóm bạn chụp ảnh cùng chú voi trong rừng" onerror="this.style.display='none'"><img data-src="ban-cong.jpg" alt="Nhóm bạn trên ban công căn nhà cổ" onerror="this.style.display='none'"><img data-src="hoi-an.jpg" alt="Nhóm bạn ở quán cà phê Hội An" onerror="this.style.display='none'"><img data-src="quan-cafe.jpg" alt="Nhóm bạn ở quán cà phê" onerror="this.style.display='none'"></div></div>
   <div class="card">
     <small>Mã phòng</small>
     <div class="row" style="align-items:center"><span class="code" id="roomCode"></span><button id="copy" class="ghost" style="flex:0 0 auto">Sao chép link</button></div>
@@ -380,6 +456,7 @@ html[data-theme=memory] .tt{border:1px solid var(--gold);background:var(--night)
 </section>
 
 <section id="game" hidden>
+  <figure class="mallpic" id="mallpic" hidden style="margin-left:0;margin-right:0"><img class="bk" alt="" aria-hidden="true"><img class="fg" alt="Ảnh kỷ niệm của nhóm bạn"></figure>
   <div class="bar"><div class="chips" id="chips"></div><div id="timer">00:00</div></div>
   <div class="hud"><span id="hlabel"></span><span id="hearts" aria-live="polite"></span><span id="combo"></span></div>
   <div id="prog" hidden></div>
@@ -412,20 +489,33 @@ const firebaseConfig = {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const PCS={glitter:['#d6336c','#6f4cc4','#0f8b8d','#e08600','#2f6fd0','#4f9d3a','#9a6b4f','#b3267a'],terra:['#B5472A','#2F6B3A','#8A5E00','#2C4F7C','#7A3B6E','#2F7F7A','#6B4A3A','#B03060'],memory:['#B3202A','#2B6F96','#B07400','#3E7C4A','#7A3B6E','#1F8A83','#C25B2A','#5A5FA8']},THEMES={memory:'Khánh Chi',glitter:'Linh Chi',terra:'Hiên An'},ORDER=Object.keys(THEMES),ROUNDS=2;
-const PC=[...PCS.memory];
-let theme=store.get('sdk_theme');if(!THEMES[theme])theme='memory';
+const PCS={mall:['#D64532','#1B8F88','#7A55C9','#2F6FD0','#D9800F','#3C8C4A','#C93A86','#8A5A3A'],glitter:['#d6336c','#6f4cc4','#0f8b8d','#e08600','#2f6fd0','#4f9d3a','#9a6b4f','#b3267a'],terra:['#B5472A','#2F6B3A','#8A5E00','#2C4F7C','#7A3B6E','#2F7F7A','#6B4A3A','#B03060'],memory:['#B3202A','#2B6F96','#B07400','#3E7C4A','#7A3B6E','#1F8A83','#C25B2A','#5A5FA8']},THEMES={mall:'Đồng mall core',memory:'Khánh Chi',glitter:'Linh Chi',terra:'Hiên An'},ORDER=Object.keys(THEMES),ROUNDS=2;
+const PC=[...PCS.mall];
+let theme=store.get('sdk_theme2');if(!THEMES[theme])theme='mall';
 function setScene(){
   let sc='home';
   if(R){const r=(R.round||1)>=2?2:1;sc=R.status==='lobby'?'lobby':R.status==='done'?'result'+r:'r'+r;}
   document.documentElement.dataset.scene=sc;
+  mallPic();
+}
+const MALLPICS={r1:['voi-rung.jpg','l'],r2:['hoi-an.jpg','p'],result1:['quan-cafe.jpg','l'],result2:['ban-cong.jpg','p']};
+function mallPic(){
+  const f=$('#mallpic'),m=MALLPICS[document.documentElement.dataset.scene];
+  if(theme!=='mall'||!m){f.hidden=true;f.querySelectorAll('img').forEach(i=>i.removeAttribute('src'));return;}
+  f.dataset.o=m[1];f.hidden=false;
+  f.querySelectorAll('img').forEach(i=>{if(i.getAttribute('src')!==m[0])i.setAttribute('src',m[0]);});
+}
+function mallWall(){
+  document.querySelectorAll('.mallcol img').forEach(i=>{
+    if(theme==='mall'){if(i.getAttribute('src')!==i.dataset.src){i.style.display='';i.setAttribute('src',i.dataset.src);}}
+    else i.removeAttribute('src');});
 }
 function applyTheme(){
   document.documentElement.dataset.theme=theme;PC.splice(0,8,...PCS[theme]);$('#theme').textContent='Giao diện: '+THEMES[theme];
   document.querySelectorAll('img.scene').forEach(i=>{
     i.style.display='';
     if(theme==='terra')i.setAttribute('src',i.dataset.src);else i.removeAttribute('src');});
-  setScene();
+  setScene();mallWall();mallPic();
 }
 const REMOVE={easy:45,medium:51,hard:56};
 let db,rref,code,R=null,off=0,sel=-1,noteMode=false,notes=[],mine=[],gameKey=null,completing=false,lastOv='',prev=null,prevLives=null;
@@ -811,7 +901,7 @@ $('#create').onclick=create;
 $('#join').onclick=()=>join($('#code').value);
 $('#code').addEventListener('keydown',e=>{if(e.key==='Enter')join($('#code').value);});
 $('#start').onclick=start;
-$('#theme').onclick=()=>{theme=ORDER[(ORDER.indexOf(theme)+1)%ORDER.length];store.set('sdk_theme',theme);applyTheme();if(R)(R.status==='lobby'?renderLobby():renderGame());};
+$('#theme').onclick=()=>{theme=ORDER[(ORDER.indexOf(theme)+1)%ORDER.length];store.set('sdk_theme2',theme);applyTheme();if(R)(R.status==='lobby'?renderLobby():renderGame());};
 $('#leave').onclick=()=>leave();
 $('#leaveG').onclick=()=>{if(R&&R.status==='playing'&&!confirm('Rời phòng giữa ván?'))return;leave();};
 $('#hint').onclick=useHint;
