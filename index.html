@@ -407,6 +407,14 @@ html[data-theme=mall] .tools button.on{background:var(--sage);color:#fff}
 html[data-theme=mall] #gift small{color:var(--ink)}
 html[data-theme=mall] .float{font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink)}
 html[data-theme=mall] .tt{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;border-radius:14px}
+#comms{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:520px;margin:0 auto;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+#comms .cbar{display:flex;gap:10px;justify-content:flex-end}
+#comms .cpanel{padding:12px;margin-bottom:8px}
+#toast{bottom:80px!important}
+#comms .clist{max-height:34vh;overflow-y:auto;margin-bottom:8px;overflow-wrap:anywhere}
+#comms .clist audio{display:block;width:100%;height:36px;margin:2px 0 8px}
+#comms form{display:flex;gap:8px}#comms form input{flex:1;min-width:0}
+#app{padding-bottom:90px}
 </style>
 </head>
 <body>
@@ -469,6 +477,13 @@ html[data-theme=mall] .tt{border:3px solid var(--ink);background:var(--paper);co
 </section>
 </div>
 
+<div id="comms" hidden>
+  <div class="cpanel card" id="chatP" hidden><div class="clist" id="chatL" aria-live="polite"></div>
+    <form id="chatF"><input id="chatI" type="text" maxlength="200" placeholder="Nhắn cả phòng…" aria-label="Tin nhắn" autocomplete="off"><button>Gửi</button></form></div>
+  <div class="cpanel card" id="recP" hidden><div class="clist" id="recL"></div>
+    <button id="recGo" type="button">Bắt đầu ghi</button> <button id="recNo" type="button" class="ghost" hidden>Hủy</button> <small id="recT">Tối đa 30 giây</small></div>
+  <div class="cbar"><button id="chatB" type="button" class="ghost">Chat</button><button id="recB" type="button" class="ghost">Ghi âm</button></div>
+</div>
 <canvas id="fw" aria-hidden="true"></canvas>
 <div id="toast" aria-live="polite"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -577,11 +592,11 @@ async function join(c){
       const fc=[0,1,2,3,4,5,6,7].find(x=>!used.includes(x));cur[pid]={name:n,color:fc===undefined?k.length%8:fc,t:Date.now()};return cur;});
     if(!res.committed){msg('Phòng đã đủ người (chế độ này tối đa 3 người).');return;}
     if(rref)rref.off();
-    code=c;rref=r;history.replaceState(null,'','#'+c);rref.on('value',onData);
+    code=c;rref=r;history.replaceState(null,'','#'+c);rref.on('value',onData);talkStart();
   }catch(e){msg('Lỗi kết nối: '+e.message);}
 }
 function leave(m){
-  if(rref)rref.off();rref=null;R=null;gameKey=null;code=null;
+  talkStop();if(rref)rref.off();rref=null;R=null;gameKey=null;code=null;
   history.replaceState(null,'',location.pathname);show('home');msg(m||'');setScene();
 }
 function onData(s){
@@ -925,6 +940,70 @@ document.addEventListener('keydown',e=>{
     if(e.key==='ArrowUp')r=Math.max(0,r-1);if(e.key==='ArrowDown')r=Math.min(8,r+1);
     if(e.key==='ArrowLeft')c=Math.max(0,c-1);if(e.key==='ArrowRight')c=Math.min(8,c+1);sel=r*9+c;renderGame();}
 });
+
+/* ---------- Chat và ghi âm trong phòng ---------- */
+const TALK={chat:{max:50,n:0},voice:{max:15,n:0}};
+let rec=null,recTimer=null,openP=null,talkRefs=[];
+const UI={chat:{p:'#chatP',l:'#chatL',b:'#chatB',t:'Chat'},voice:{p:'#recP',l:'#recL',b:'#recB',t:'Ghi âm'}};
+function label(k){const u=UI[k],n=TALK[k].n;$(u.b).textContent=u.t+(n?' ('+n+')':'');}
+function toggleP(k){openP=openP===k?null:k;
+  for(const x in UI){$(UI[x].p).hidden=x!==openP;$(UI[x].b).classList.toggle('on',x===openP);}
+  if(openP){TALK[k].n=0;label(k);const l=$(UI[k].l);l.scrollTop=l.scrollHeight;}}
+function talkStart(){
+  talkStop();$('#comms').hidden=false;const since=Date.now()+off;
+  for(const k in TALK){
+    const q=rref.child(k).limitToLast(TALK[k].max);talkRefs.push(q);
+    q.on('child_added',s=>{const m=s.val(),l=$(UI[k].l),d=document.createElement('div');
+      const who='<b style="color:'+(PC[m.c]||'#fff')+'">'+esc(m.n)+':</b> ';
+      d.innerHTML=k==='chat'?who+esc(m.x):who+'<audio controls preload="metadata"></audio>';
+      if(k==='voice'&&/^data:(audio|video)\//.test(m.a))d.querySelector('audio').src=m.a;
+      l.appendChild(d);while(l.children.length>TALK[k].max)l.firstChild.remove();l.scrollTop=l.scrollHeight;
+      if(openP!==k&&m.p!==pid&&m.t>since){TALK[k].n++;label(k);}});
+  }
+}
+function talkStop(){
+  stopRec(false);talkRefs.forEach(q=>q.off());talkRefs=[];openP=null;$('#comms').hidden=true;
+  for(const k in UI){TALK[k].n=0;label(k);$(UI[k].l).innerHTML='';$(UI[k].p).hidden=true;$(UI[k].b).classList.remove('on');}
+}
+async function send(k,data){
+  const me=R&&R.players&&R.players[pid];if(!me||!rref)return false;
+  const ref=rref.child(k);
+  try{
+    await ref.push({p:pid,n:me.name,c:me.color,t:Date.now()+off,...data});
+    const all=(await ref.once('value')).val()||{},ks=Object.keys(all).sort();
+    ks.slice(0,Math.max(0,ks.length-TALK[k].max)).forEach(x=>ref.child(x).remove());
+    return true;
+  }catch(e){toast('Không gửi được: '+e.message);return false;}
+}
+function stopRec(keep){
+  if(!rec)return;const r=rec;rec=null;r.keep=keep;clearInterval(recTimer);
+  if(r.state!=='inactive')r.stop();
+  $('#recGo').textContent='Bắt đầu ghi';$('#recNo').hidden=true;$('#recT').textContent='Tối đa 30 giây';
+}
+async function startRec(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast('Trình duyệt này không hỗ trợ ghi âm.');return;}
+  const room=code;$('#recGo').disabled=true;
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const free=()=>stream.getTracks().forEach(t=>t.stop());
+    if(code!==room||!room){free();return;}
+    const type=['audio/mp4','audio/webm;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
+    const r=new MediaRecorder(stream,{audioBitsPerSecond:24000,...(type?{mimeType:type}:{})}),parts=[];
+    r.ondataavailable=e=>parts.push(e.data);
+    r.onstop=()=>{free();if(!r.keep||code!==room)return;
+      const f=new FileReader();f.onload=()=>{if(f.result.length>700000)toast('Đoạn ghi quá lớn, hãy ghi ngắn hơn.');else send('voice',{a:f.result});};
+      f.readAsDataURL(new Blob(parts,{type:r.mimeType}));};
+    r.start();rec=r;let sec=0;
+    $('#recGo').textContent='Dừng và gửi';$('#recNo').hidden=false;$('#recT').textContent='Đang ghi 0s';
+    recTimer=setInterval(()=>{$('#recT').textContent='Đang ghi '+(++sec)+'s';if(sec>=30)stopRec(true);},1000);
+  }catch(e){toast('Không dùng được micro. Hãy cho phép quyền micro.');}
+  finally{$('#recGo').disabled=false;}
+}
+$('#chatB').onclick=()=>toggleP('chat');
+$('#recB').onclick=()=>toggleP('voice');
+$('#recGo').onclick=()=>rec?stopRec(true):startRec();
+$('#recNo').onclick=()=>stopRec(false);
+$('#chatF').onsubmit=async e=>{e.preventDefault();const i=$('#chatI'),x=i.value.trim();if(!x)return;i.value='';if(!await send('chat',{x}))i.value=x;};
 setInterval(tick,250);
 init();
 </script>
