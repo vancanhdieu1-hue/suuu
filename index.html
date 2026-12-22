@@ -407,6 +407,7 @@ html[data-theme=mall] .tools button.on{background:var(--sage);color:#fff}
 html[data-theme=mall] #gift small{color:var(--ink)}
 html[data-theme=mall] .float{font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink)}
 html[data-theme=mall] .tt{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;border-radius:14px}
+html[data-theme=mall] :is(h1,#theme,button,input[type=text],select,.card,.opt,.chip,#timer,.hud,#prog,#banner,.mallpic,.mallcol img,.tt,#grid,#ov,.pb,.pb i,#pad button,.tools button){border-radius:0!important}
 </style>
 </head>
 <body>
@@ -827,12 +828,12 @@ function renderExtras(){
   hb.hidden=!canHint;
   if(canHint){const left=HINT_MAX-hintsUsed();hb.textContent='Gợi ý ('+left+')';hb.disabled=!pl||isOut()||left<=0;}
   const ps=R.players||{},others=Object.keys(ps).filter(k=>k!==pid);
-  if(!others.length||R.status==='done'){g.hidden=true;return;}
+  if(R.status==='done'){g.hidden=true;return;}
   g.hidden=false;
   const left=GIFT_MAX-giftsUsed(),mw=maxW(),w=R.wrongs||{};
   const canGive=pl&&!isOut()&&wrongs()<mw-1&&left>0;
-  g.innerHTML='<small>Tặng 1 tim cho bạn chơi (còn '+left+'/'+GIFT_MAX+' lần)</small>'+others.map(k=>
-    `<button class="ghost" data-gift="${k}"${canGive&&(w[k]||0)>0?'':' disabled'}>♥ ${esc(ps[k].name)}</button>`).join('');
+  g.innerHTML='<small>♥ Tặng tim: đưa 1 tim của bạn cho bạn chơi (còn '+left+'/'+GIFT_MAX+' lần)</small>'+(others.length?others.map(k=>
+    `<button class="ghost" data-gift="${k}"${canGive&&(w[k]||0)>0?'':' disabled'}>♥ Tặng ${esc(ps[k].name)}</button>`).join(''):'<button class="ghost" disabled>♥ Chưa có bạn chơi cùng phòng</button>');
 }
 function giveLife(k){
   if(!R||!playing()||isOut()||wrongs()>=maxW()-1||giftsUsed()>=GIFT_MAX)return;
