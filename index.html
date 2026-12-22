@@ -354,7 +354,9 @@ html[data-theme=mall] .mallcol img{display:block;width:100%;height:auto;break-in
 html[data-theme=mall] .mallcol img:nth-child(odd){transform:rotate(-1deg)}
 html[data-theme=mall] .mallcol img:nth-child(even){transform:rotate(1deg)}
 html[data-theme=mall] .mallpic{display:block;position:relative;margin:0 0 12px;height:220px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#2B211B;box-shadow:0 5px 0 var(--ink)}
-html[data-theme=mall] .mallpic[data-o=l]{height:auto;aspect-ratio:4/3;max-height:320px}
+html[data-theme=mall] .mallpic{width:100%}
+html[data-theme=mall] :is(.wrap,#pad,.tools){max-width:100%}
+html[data-theme=mall] .mallpic[data-o=l]{height:auto;aspect-ratio:4/3}
 html[data-theme=mall] .mallpic[data-o=p]{height:320px}
 html[data-theme=mall] .mallpic .bk{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);object-fit:cover;filter:blur(16px) brightness(.8) saturate(1.1)}
 html[data-theme=mall] .mallpic .fg{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
@@ -500,14 +502,17 @@ function setScene(){
   document.documentElement.dataset.scene=sc;
   mallPic();
 }
-const MALLPICS={r1:['voi-rung.jpg','l'],r2:['hoi-an.jpg','p'],result1:['quan-cafe.jpg','l'],result2:['ban-cong.jpg','p']};
+const MALLSET=[['voi-rung.jpg','l'],['hoi-an.jpg','p'],['quan-cafe.jpg','l'],['ban-cong.jpg','p']];
+let mallCur=null;
+function mallRandom(){let n;do{n=MALLSET[Math.random()*MALLSET.length|0];}while(mallCur&&n[0]===mallCur[0]);mallCur=n;}
 function mallPic(){
-  const f=$('#mallpic'),m=MALLPICS[document.documentElement.dataset.scene];
+  const f=$('#mallpic'),sc=document.documentElement.dataset.scene,m=/^(r|result)\d$/.test(sc)?(mallCur||(mallRandom(),mallCur)):null;
   if(theme!=='mall'||!m){f.hidden=true;f.querySelectorAll('img').forEach(i=>i.removeAttribute('src'));return;}
   f.dataset.o=m[1];f.hidden=false;
   f.querySelectorAll('img').forEach(i=>{if(i.getAttribute('src')!==m[0])i.setAttribute('src',m[0]);});
 }
 function mallWall(){
+  document.querySelectorAll('.mallcol').forEach(c=>{const k=[...c.children];for(let i=k.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[k[i],k[j]]=[k[j],k[i]];}k.forEach(x=>c.appendChild(x));});
   document.querySelectorAll('.mallcol img').forEach(i=>{
     if(theme==='mall'){if(i.getAttribute('src')!==i.dataset.src){i.style.display='';i.setAttribute('src',i.dataset.src);}}
     else i.removeAttribute('src');});
@@ -660,10 +665,11 @@ const addScore=n=>rref.child('scores/'+pid).transaction(v=>(v||0)+n);
 const sameUnit=(a,b)=>(a/9|0)===(b/9|0)||a%9===b%9||((a/9|0)/3|0)===((b/9|0)/3|0)&&((a%9)/3|0)===((b%9)/3|0);
 
 function newGame(){
-  gameKey=R.startAt;prev=null;prevLives=null;prevUnits=null;cele={};prevW=null;prevStars=0;prevSc=null;bumpUntil={};document.querySelectorAll('.float').forEach(x=>x.remove());notes=Array(81).fill(0);sel=-1;noteMode=false;completing=false;lastOv='';
+  mallRandom();gameKey=R.startAt;prev=null;prevLives=null;prevUnits=null;cele={};prevW=null;prevStars=0;prevSc=null;bumpUntil={};document.querySelectorAll('.float').forEach(x=>x.remove());notes=Array(81).fill(0);sel=-1;noteMode=false;completing=false;lastOv='';
   const b=!COOP()&&R.boards&&R.boards[pid];
   mine=(b||R.puzzle).split('').map(Number);
   $('#note').textContent='Ghi chú: tắt';$('#note').classList.remove('on');
+  mallPic();
 }
 function buildGrid(){
   const g=$('#grid');
