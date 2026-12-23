@@ -1,957 +1,319 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Master Sudoku</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Baloo+2:wght@500;700;800&family=Lora:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{--blue:#2433ff;--blue2:#4b5bff;--yel:#ffe600;--mut:#9aa3ff;--err:#ff2d55;--pel:#ffb8ae}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#02020a;color:#fff;font:22px/1.25 "VT323",ui-monospace,Menlo,Consolas,monospace}
-.px{font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace}
-#app{max-width:520px;margin:0 auto;padding:14px 12px 40px}
-h1{margin:6px 0 16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
-h1 .px{font-size:20px;color:var(--yel);text-shadow:3px 3px 0 var(--blue)}
-h1 .sub{font-size:30px;color:var(--pel)}
-h1::after{content:"";display:block;width:100%;height:8px;margin-top:6px;background:radial-gradient(circle,var(--pel) 2.5px,transparent 3px) 0 0/20px 8px repeat-x}
-h2{font-size:36px;font-weight:400;color:var(--yel);margin:0 0 6px;line-height:1}
-.card{background:#050514;border:3px solid var(--blue);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 0 16px rgba(36,51,255,.5),inset 0 0 0 3px #000,inset 0 0 0 5px rgba(36,51,255,.55)}
-label{display:block;color:var(--yel);margin:10px 0 4px}
-input[type=text],select{width:100%;padding:6px 14px;font:inherit;font-size:24px;border:3px solid var(--blue);border-radius:14px;background:#000;color:#fff}
-input[type=radio]{accent-color:var(--yel);width:18px;height:18px}
-button{font:inherit;font-size:24px;padding:4px 20px;border-radius:999px;border:3px solid var(--yel);background:var(--yel);color:#000;cursor:pointer;box-shadow:0 4px 0 #a89600;transition:transform .08s,box-shadow .08s}
-button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #a89600}
-button.ghost{background:transparent;color:var(--yel);border-color:var(--blue);box-shadow:0 4px 0 #101a99}
-button.on{background:var(--yel);color:#000;border-color:var(--yel)}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,.cell:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.msg{color:var(--err);min-height:1.4em;margin:8px 0 0}
-.or{text-align:center;color:var(--mut);margin:14px 0 2px}
-.code{font:26px "Press Start 2P",ui-monospace,monospace;color:var(--yel);letter-spacing:.08em}
-#plist{list-style:none;padding:0;margin:10px 0}
-#plist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:2px dotted #2a3399}
-i.dot{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none}
-small,.mut{color:var(--mut)}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:3px solid var(--blue);border-radius:16px;margin:8px 0;color:#fff}
-.opt input{margin-top:5px}.opt b{display:block;color:var(--yel);font-weight:400;font-size:26px;line-height:1}
-.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
-#timer{font:18px "Press Start 2P",ui-monospace,monospace;color:var(--yel)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:flex;align-items:center;gap:6px;padding:0 12px;border:2px solid var(--blue);border-radius:99px;background:#050514}
-.hud{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--mut)}
-.h{display:inline-block;color:var(--err);font-size:30px;line-height:1;margin-right:2px;font-weight:400}.h.lost{color:#2b2b46}
-#hearts.hit .h:not(.lost){animation:beat .45s}
-#banner{background:#3a0013;border:2px solid var(--err);border-radius:14px;padding:4px 12px;margin-bottom:8px}
-.wrap{position:relative;width:100%;max-width:468px;margin:0 auto}
-#grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));aspect-ratio:1;border:4px solid var(--blue2);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 22px rgba(36,51,255,.65)}
-.wrap.hit #grid{animation:hit .5s}
-.cell{display:flex;align-items:center;justify-content:center;border:1px solid #1a2299;font:clamp(13px,4.3vw,22px) "Press Start 2P",ui-monospace,monospace;color:#fff;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;min-width:0;min-height:0;line-height:1}
-.cell.rb{border-bottom:3px solid var(--blue2)}.cell.cb{border-right:3px solid var(--blue2)}
-.cell.peer{background:rgba(36,51,255,.2)}.cell.same{background:rgba(255,230,0,.14)}
-.cell.sel{background:rgba(255,230,0,.22);box-shadow:inset 0 0 0 2px var(--yel)}
-.cell.given{color:var(--yel)}
-.cell.err{background:rgba(255,45,85,.5);color:#fff}
-.cell.pop{animation:pop .4s}.cell.shake{animation:shake .4s}
-.n{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font:clamp(11px,3vw,16px) "VT323",monospace;color:var(--mut)}
-.n b{font-weight:400;display:flex;align-items:center;justify-content:center}
-#ov{position:absolute;z-index:20;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;gap:6px;text-align:center;padding:14px;background:rgba(0,0,12,.92);border-radius:22px}
-#ov>*{animation:rise .35s both}
-#ov .big{font:100px/1 "Press Start 2P",monospace;color:var(--yel)}
-#ov ul{list-style:none;padding:0;margin:4px 0 8px;text-align:left}
-#ov li{display:flex;align-items:center;gap:8px;padding:1px 0}
-#ov p{margin:0}
-#pad{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:14px auto 8px;max-width:468px}
-#pad button{padding:8px 0;font:16px "Press Start 2P",monospace;border-radius:12px}
-.tools{display:flex;gap:8px;max-width:468px;margin:0 auto}.tools+.tools{margin-top:8px}#gift{flex-wrap:wrap;align-items:center}#gift small{flex:0 0 100%;text-align:center}#gift button{flex:1 1 38%;min-width:0;overflow:hidden;text-overflow:ellipsis}#title{cursor:pointer}#fw{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}.tools button{flex:1 1 0;min-width:0;white-space:nowrap;font-size:22px;padding:4px 4px}
-@keyframes pop{0%{transform:scale(.3);filter:brightness(2.2)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-@keyframes hit{0%,100%{transform:translateX(0);box-shadow:0 0 22px rgba(36,51,255,.65)}20%{transform:translateX(-7px);box-shadow:0 0 34px var(--err)}40%{transform:translateX(7px)}60%{transform:translateX(-5px);box-shadow:0 0 34px var(--err)}80%{transform:translateX(5px)}}
-@keyframes beat{50%{transform:scale(1.5)}}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Cookie check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
 
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 8px}.top h1{flex:1;min-width:0}
-#theme{font-size:18px;padding:2px 12px;white-space:nowrap;margin:8px 0 0}
+      body {
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        background: light-dark(#F8F8F7, #191919);
+        color: light-dark(#1f1f1f, #e3e3e3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+      }
 
-.cell{position:relative}
-.st{position:absolute;top:0;right:2px;font-style:normal;font-size:clamp(10px,2.8vw,15px);line-height:1;color:#ffd400;text-shadow:0 0 6px rgba(255,212,0,.8);pointer-events:none}
-#combo{margin-left:auto;color:var(--yel);white-space:nowrap}
-#prog{display:grid;gap:4px;margin-bottom:8px;max-height:116px;overflow:auto}
-.pr{display:flex;align-items:center;gap:8px}
-.pr span{width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pb{flex:1;height:12px;border:2px solid var(--blue);border-radius:99px;overflow:hidden;background:#000}
-.pb i{display:block;height:100%;border-radius:99px}
-.sc{display:inline-block;font:12px "Press Start 2P",ui-monospace,monospace;color:var(--yel)}
-.sc.bump{animation:bump .5s}
-.cell.cele{animation:cele .8s both;animation-delay:var(--d,0s);z-index:2}
-.float{position:absolute;z-index:6;pointer-events:none;font:14px "Press Start 2P",ui-monospace,monospace;color:var(--yel);text-shadow:0 2px 0 #000;white-space:nowrap;animation:floaty 1.3s ease-out both}
-#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:92vw;max-width:480px}
-.tt{padding:2px 16px;border-radius:999px;border:3px solid var(--yel);background:#050514;color:#fff;text-align:center;animation:rise .3s both}
-details{margin-top:10px}details summary{cursor:pointer;color:var(--yel)}
-details ul{margin:6px 0 0;padding-left:20px}details li{margin:3px 0}
-@keyframes cele{0%{transform:scale(1)}35%{transform:scale(1.4);background:#ffe600;color:#000;box-shadow:0 0 16px #ffe600}100%{transform:scale(1)}}
-@keyframes floaty{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-190%) scale(1)}}
-@keyframes bump{40%{transform:scale(1.6)}}
+      .container {
+        background: light-dark(#FFFFFF, #1F1F1F);
+        padding: 32px;
+        border-radius: 16px;
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        max-width: min(80%, 500px);
+        width: 100%;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
 
-/* ===== Nền chung của giao diện sáng (Linh Chi) ===== */
-html[data-theme=glitter] body{background:var(--bg) fixed;color:var(--ink);font:500 19px/1.3 "Baloo 2",system-ui,sans-serif}
-html[data-theme=glitter] .px{font-family:"Baloo 2",system-ui,sans-serif}
-html[data-theme=glitter] h1 .px{font-size:38px;font-weight:800;color:#fff;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 5px 0 var(--ink)}
-html[data-theme=glitter] h1 .sub{font-size:26px;font-weight:700;color:#fff;text-shadow:0 2px 0 var(--ink)}
-html[data-theme=glitter] h1::after{height:9px;border-radius:5px;border:2px solid var(--ink);background:linear-gradient(90deg,var(--s1) 0 33%,var(--s2) 33% 66%,var(--s3) 66%)}
-html[data-theme=glitter] h2{font:800 30px/1.1 "Baloo 2",sans-serif;color:var(--acc)}
-html[data-theme=glitter] .card{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-html[data-theme=glitter] label{color:var(--ink);font-weight:700}
-html[data-theme=glitter] input[type=text],html[data-theme=glitter] select{font-size:20px;font-weight:500;background:var(--soft);color:var(--ink);border:3px solid var(--ink);border-radius:16px}
-html[data-theme=glitter] input[type=radio]{accent-color:var(--acc)}
-html[data-theme=glitter] button{font-size:20px;font-weight:700;padding:3px 20px;background:var(--btn);color:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
-html[data-theme=glitter] button:active:not(:disabled){box-shadow:0 1px 0 var(--ink)}
-html[data-theme=glitter] button.ghost{background:#fff;color:var(--ink)}
-html[data-theme=glitter] button.on{background:var(--on);color:#fff;border-color:var(--ink)}
-html[data-theme=glitter] button:focus-visible,html[data-theme=glitter] .cell:focus-visible,html[data-theme=glitter] input:focus-visible,html[data-theme=glitter] select:focus-visible{outline:3px solid #f0b400}
-html[data-theme=glitter] .msg{color:var(--errc);font-weight:700}
-html[data-theme=glitter] .or,html[data-theme=glitter] small,html[data-theme=glitter] .mut{color:var(--mut)}
-html[data-theme=glitter] .code{font:800 32px "Baloo 2",sans-serif;color:var(--acc);letter-spacing:.1em}
-html[data-theme=glitter] #plist li{border-bottom:2px dashed var(--optbd)}
-html[data-theme=glitter] i.dot{border:2px solid var(--ink)}
-html[data-theme=glitter] .opt{border:3px solid var(--optbd);background:var(--optbg);color:var(--ink)}
-html[data-theme=glitter] .opt b{color:var(--acc);font-size:21px;font-weight:800}
-html[data-theme=glitter] details summary{color:var(--acc);font-weight:700}
-html[data-theme=glitter] .chip{background:#fff;border:2.5px solid var(--ink);color:var(--ink);font-weight:600}
-html[data-theme=glitter] .sc{font:800 16px "Baloo 2",sans-serif;color:var(--acc)}
-html[data-theme=glitter] #timer{font:800 22px "Baloo 2",sans-serif;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:0 14px}
-html[data-theme=glitter] .hud{color:#fff;font-weight:700;text-shadow:0 2px 0 var(--ink)}
-html[data-theme=glitter] #combo{color:#fff}
-html[data-theme=glitter] .h{color:var(--heart);font-size:32px;text-shadow:0 2px 0 var(--ink)}
-html[data-theme=glitter] .h.lost{color:var(--lost)}
-html[data-theme=glitter] #banner{background:#fff;border:3px solid var(--errc);color:#8e1b1b;font-weight:600}
-html[data-theme=glitter] .pr{color:#fff;font-weight:700;text-shadow:0 2px 0 var(--ink)}
-html[data-theme=glitter] .pb{border:2.5px solid var(--ink);background:#fff}
-html[data-theme=glitter] #grid{background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-html[data-theme=glitter] .cell{font:700 clamp(18px,5.6vw,28px) "Baloo 2",system-ui,sans-serif;color:var(--ink);border:1px solid var(--line)}
-html[data-theme=glitter] .cell.rb{border-bottom:3px solid var(--ink)}
-html[data-theme=glitter] .cell.cb{border-right:3px solid var(--ink)}
-html[data-theme=glitter] .cell.peer{background:var(--peer)}
-html[data-theme=glitter] .cell.same{background:var(--same)}
-html[data-theme=glitter] .cell.sel{background:var(--sel);box-shadow:inset 0 0 0 3px var(--ink)}
-html[data-theme=glitter] .cell.given{color:var(--ink);font-weight:800}
-html[data-theme=glitter] .cell.err{background:var(--errbg);color:var(--errc)}
-html[data-theme=glitter] .st{color:#f5a300;text-shadow:none}
-html[data-theme=glitter] .n{font:600 clamp(10px,2.8vw,14px) "Baloo 2",sans-serif;color:var(--note)}
-html[data-theme=glitter] #ov{background:rgba(255,255,255,.96);color:var(--ink);border-radius:24px}
-html[data-theme=glitter] #ov .big{font:800 110px/1 "Baloo 2",sans-serif;color:var(--acc)}
-html[data-theme=glitter] #pad button{font:700 22px "Baloo 2",sans-serif;padding:3px 0;border-radius:14px}
-html[data-theme=glitter] .tools button{font-size:15px;padding:3px 2px}
-html[data-theme=glitter] .float{font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink)}
-html[data-theme=glitter] .tt{border:3px solid var(--ink);background:#fff;color:var(--ink);font-weight:700}
+      h1 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
 
-/* ===== Giao diện "Linh Chi" (ô vuông không bo góc) ===== */
-html[data-theme=glitter]{--ink:#4a2b3a;--acc:#d6457a;--btn:#ef6f98;--on:#9b6bd6;--soft:#fff7fa;--line:#ead2db;--peer:#fbebf1;--same:#f6d9e4;--sel:#ffe0ea;--mut:#8a6577;--note:#a98396;--heart:#ff4f81;--lost:#e3cbd4;--optbd:#efcfdb;--optbg:#fff8fb;--errbg:#ffd0d8;--errc:#c62828;--bg:linear-gradient(180deg,#c9c9cf 0%,#e3dde1 32%,#f2c3cf 70%,#f19ab0 100%);--s1:#cfcfd6;--s2:#f4a9bf;--s3:#e3c4f2}
-html[data-theme=glitter] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 12 -6.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:glitA 3.5s ease-in-out infinite alternate}
-html[data-theme=glitter] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='410' height='410'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 12 -6.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:glitB 5s ease-in-out infinite alternate}
-@keyframes glitA{from{opacity:.35}to{opacity:.95}}
-@keyframes glitB{from{opacity:.95}to{opacity:.3}}
-html[data-theme=glitter] .card{background:rgba(255,255,255,.86);border:3px solid #fff;box-shadow:0 8px 22px rgba(160,70,110,.28),inset 0 0 0 1px #e8bfce}
-html[data-theme=glitter] h1 .px{text-shadow:-2px -2px 0 #4a2b3a,2px -2px 0 #4a2b3a,-2px 2px 0 #4a2b3a,2px 2px 0 #4a2b3a,0 5px 0 #4a2b3a,0 0 18px #fff}
-html[data-theme=glitter] .hud,html[data-theme=glitter] .pr,html[data-theme=glitter] #combo{color:var(--ink);text-shadow:none}
-html[data-theme=glitter] .h{text-shadow:none}
-html[data-theme=glitter] #grid{border-radius:0;border-width:3px;box-shadow:0 8px 22px rgba(160,70,110,.3)}
-html[data-theme=glitter] #ov{border-radius:0;background:rgba(255,255,255,.95)}
-html[data-theme=glitter] #pad button,html[data-theme=glitter] .tools button{border-radius:0}
-html[data-theme=glitter] #banner,html[data-theme=glitter] .pb,html[data-theme=glitter] .pb i{border-radius:0}
+      p {
+        font-size: 14px;
+        color: light-dark(#2B2D31, #D4D4D4);
+        line-height: 21px;
+        margin: 0 0 1.5rem 0;
+      }
 
-/* ===== Giao diện "Hiên An" (ảnh của người dùng) ===== */
-img.scene{display:none}
-html[data-theme=terra]{--ink:#3A2418;--cream:#F1E6D2;--line:#CDB99A;--mut:#6B4A3A;--gold:#F3CF7A;--wall:#AE4C2D}
-html[data-theme=terra] body{background:#8F3F25;color:var(--cream);font:500 18px/1.35 Lora,Georgia,serif}
-html[data-theme=terra] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#AE4C2D,#8F3F25)}
-html[data-theme=terra][data-scene=r1] body::before{background:url(phoi-canh.jpg) center/cover #8F3F25}
-html[data-theme=terra][data-scene=r2] body::before{background:url(mat-tien.jpg) center/cover #8F3F25}
-html[data-theme=terra][data-scene=result1] body::before{background:url(phong-an.jpg) center/cover #8F3F25}
-html[data-theme=terra][data-scene=result2] body::before{background:url(phong-an-toi.jpg) center/cover #8F3F25}
-html[data-theme=terra] body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34px;z-index:-1;pointer-events:none;background:conic-gradient(from 45deg,#E8DCC4 0 25%,#B5472A 0 50%,#6F8B3A 0 75%,#E8DCC4 0) 0 0/34px 34px}
-html[data-theme=terra] #app{padding-top:0;padding-bottom:60px}
-html[data-theme=terra] .top{margin:0 -12px 26px;padding:0 16px;min-height:52px;align-items:center;background:#3B3A4A;position:relative}
-html[data-theme=terra] .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle 10px at 10px 0,#3B3A4A 98%,transparent) 0 0/20px 14px repeat-x}
-html[data-theme=terra] h1{margin:0}
-html[data-theme=terra] h1::after{display:none}
-html[data-theme=terra] h1 .px{font:700 20px Lora,serif;letter-spacing:.12em;color:var(--cream);text-shadow:none}
-html[data-theme=terra] #theme{background:var(--cream);color:var(--ink);border:2px solid var(--cream);border-radius:6px;box-shadow:none;font:700 15px Lora,serif;padding:2px 10px;margin:0}
-html[data-theme=terra] img.scene{display:block;width:100%;height:auto;box-sizing:border-box;border:4px solid var(--ink);border-radius:8px;margin-bottom:12px}
-html[data-theme=terra] .card{background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:8px;box-shadow:none}
-html[data-theme=terra] h2{font:700 28px Lora,serif;color:var(--ink)}
-html[data-theme=terra] label{color:var(--ink);font-weight:700}
-html[data-theme=terra] input[type=text],html[data-theme=terra] select{font:500 18px Lora,serif;background:#FFF7EA;color:var(--ink);border:2px solid var(--ink);border-radius:6px}
-html[data-theme=terra] input[type=radio]{accent-color:var(--wall)}
-html[data-theme=terra] button{font:700 18px Lora,serif;padding:6px 20px;background:var(--wall);color:#F7F0E6;border:3px solid var(--ink);border-radius:6px;box-shadow:none}
-html[data-theme=terra] button.ghost{background:var(--cream);color:var(--ink);border:2px solid var(--ink)}
-html[data-theme=terra] button.on{background:var(--gold);color:var(--ink)}
-html[data-theme=terra] button:focus-visible,html[data-theme=terra] .cell:focus-visible,html[data-theme=terra] input:focus-visible,html[data-theme=terra] select:focus-visible{outline:3px solid #E0A93A}
-html[data-theme=terra] .msg{color:#8E1B1B;font-weight:700}
-html[data-theme=terra] .or,html[data-theme=terra] small,html[data-theme=terra] .mut{color:var(--mut)}
-html[data-theme=terra] .code{font:700 32px Lora,serif;color:var(--ink);letter-spacing:.14em}
-html[data-theme=terra] #plist li{border-bottom:1px dashed var(--line)}
-html[data-theme=terra] i.dot{border:1px solid var(--ink)}
-html[data-theme=terra] .opt{border:2px solid var(--line);border-radius:6px;background:transparent;color:var(--ink)}
-html[data-theme=terra] .opt b{color:var(--wall);font:700 20px Lora,serif}
-html[data-theme=terra] details summary{color:var(--wall);font-weight:700}
-html[data-theme=terra] .chip{background:var(--cream);border:0;border-radius:6px;color:var(--ink);font-weight:700}
-html[data-theme=terra] .sc{font:700 16px Lora,serif;color:var(--wall)}
-html[data-theme=terra] #timer{font:700 20px Lora,serif;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:0 12px}
-html[data-theme=terra] .hud,html[data-theme=terra] #prog{background:rgba(58,36,24,.92);color:var(--cream);padding:6px 10px;border-radius:6px}
-html[data-theme=terra] #prog{padding:8px 10px}
-html[data-theme=terra] #combo{color:var(--cream)}
-html[data-theme=terra] .h{color:var(--gold);font-size:28px}
-html[data-theme=terra] .h.lost{color:#7A3A22}
-html[data-theme=terra] .pr{color:var(--cream)}
-html[data-theme=terra] .pb{background:var(--cream);border:2px solid var(--cream);border-radius:3px}
-html[data-theme=terra] .pb i{border-radius:0}
-html[data-theme=terra] #banner{background:var(--ink);color:var(--cream);border:2px solid #F2B8A8;border-radius:6px}
-html[data-theme=terra] #grid{background:var(--cream);border:6px solid var(--ink);border-radius:8px;box-shadow:none}
-html[data-theme=terra] .cell{font:700 clamp(18px,5.6vw,26px) Lora,Georgia,serif;color:var(--ink);border:1px solid var(--line)}
-html[data-theme=terra] .cell.rb{border-bottom:2px solid var(--ink)}
-html[data-theme=terra] .cell.cb{border-right:2px solid var(--ink)}
-html[data-theme=terra] .cell.peer{background:#E8D5B5}
-html[data-theme=terra] .cell.same{background:#EBCB9A}
-html[data-theme=terra] .cell.sel{background:var(--gold);box-shadow:inset 0 0 0 2px var(--ink)}
-html[data-theme=terra] .cell.given{color:var(--ink);font-weight:700}
-html[data-theme=terra] .cell.err{background:#F2B8A8;color:#8E1B1B}
-html[data-theme=terra] .st{color:#B07400;text-shadow:none}
-html[data-theme=terra] .n{font:600 clamp(10px,2.8vw,14px) Lora,serif;color:var(--mut)}
-html[data-theme=terra] #ov{background:rgba(241,230,210,.96);color:var(--ink);border-radius:4px}
-html[data-theme=terra] #ov .big{font:700 110px/1 Lora,serif;color:var(--wall)}
-html[data-theme=terra] #pad button{font:700 20px Lora,serif;padding:8px 0;border-radius:6px}
-html[data-theme=terra] .tools button{background:var(--ink);color:var(--cream);border:0;font-size:17px}
-html[data-theme=terra] #gift small{color:var(--cream)}
-html[data-theme=terra] .tools button.on{background:var(--gold);color:var(--ink)}
-html[data-theme=terra] .float{font:700 22px Lora,serif;color:var(--wall);text-shadow:0 0 3px var(--cream),0 0 3px var(--cream),0 0 3px var(--cream)}
-html[data-theme=terra] .tt{border:3px solid var(--ink);background:var(--cream);color:var(--ink);font-weight:700;border-radius:6px}
+      .icon {
+        margin-bottom: 1rem;
+        line-height: 0;
+      }
 
-/* ===== Giao diện "Khánh Chi" (ảnh thật: đêm nến, phố cờ, áo dài, hoàng hôn) ===== */
-#hero,#thumbs{display:none}
-html[data-theme=memory]{--ink:#3A1F1F;--cream:#FBF3E6;--line:#E3CFB3;--mut:#7A5B50;--red:#B3202A;--gold:#E3B04B;--gold2:#F2D58C;--night:#12151F}
-html[data-theme=memory] body{background:radial-gradient(120% 60% at 50% 105%,rgba(179,32,42,.22),transparent 60%) fixed,var(--night);color:var(--cream);font:500 18px/1.35 Lora,Georgia,serif}
-html[data-theme=memory] #app{padding-top:0;padding-bottom:50px}
+      .button-container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 2rem;
+      }
 
-/* thanh trên */
-html[data-theme=memory] .top{margin:0;padding:0 4px;min-height:50px;align-items:center;background:transparent;position:relative;z-index:6}
-html[data-theme=memory] h1{margin:0}
-html[data-theme=memory] h1::after{display:none}
-html[data-theme=memory] h1 .px{font-size:0;letter-spacing:0;text-shadow:none}
-html[data-theme=memory] h1 .px::after{content:"Master Sudoku";font:italic 500 22px Lora,serif;color:var(--gold2)}
-html[data-theme=memory][data-scene=home] .top h1{visibility:hidden}
-html[data-theme=memory] #theme{background:rgba(18,21,31,.45);color:var(--gold);border:1px solid rgba(227,176,75,.7);border-radius:99px;box-shadow:none;font:600 13px Lora,serif;padding:3px 11px;margin:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+      button {
+        background-color: light-dark(#fff, #323232);
+        color: light-dark(#2B2D31, #FCFCFC);
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 14px;
+        line-height: 21px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-weight: 400;
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        width: 100%;
+      }
 
-/* ảnh lớn mờ dần (trang chủ, phòng chờ) và dải ảnh (màn chơi) */
-html[data-theme=memory] #hero{display:block;position:relative;margin:-52px -12px 0;height:350px;pointer-events:none}
-html[data-theme=memory] #hero .hi{position:absolute;inset:0;background:url(dem-nen.jpg) center 66%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 55%,transparent 100%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
-html[data-theme=memory] #hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,21,31,.5),transparent 30%)}
-html[data-theme=memory] #hero .ht{display:none;position:absolute;left:0;right:0;bottom:12px;text-align:center;z-index:2}
-html[data-theme=memory][data-scene=home] #hero .ht{display:block}
-html[data-theme=memory] #hero .hn{font:italic 500 40px/1 Lora,serif;color:var(--cream);text-shadow:0 4px 18px rgba(0,0,0,.55)}
-html[data-theme=memory] #hero .hs{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:9px}
-html[data-theme=memory][data-scene=lobby] #hero{height:210px}
-html[data-theme=memory][data-scene=lobby] #hero .hi{background-image:url(pho-co.jpg);background-position:center 56%}
-html[data-theme=memory]:is([data-scene=r1],[data-scene=result1],[data-scene=r2],[data-scene=result2]) #hero{margin-top:0;height:172px}
-html[data-theme=memory]:is([data-scene=r1],[data-scene=result1],[data-scene=r2],[data-scene=result2]) #hero .hi{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-html[data-theme=memory]:is([data-scene=r1],[data-scene=result1]) #hero{height:275px}
-html[data-theme=memory]:is([data-scene=r1],[data-scene=result1]) #hero .hi{background-image:url(ao-dai.jpg);background-size:auto 540px;background-position:center -50px;inset:0 auto 0 50%;width:min(100%,360px);transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 86%,transparent 100%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 86%,transparent 100%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-html[data-theme=memory]:is([data-scene=r2],[data-scene=result2]) #hero .hi{background-image:url(hoang-hon.jpg);background-position:center 57%}
-html[data-theme=memory]:is([data-scene=r1],[data-scene=result1],[data-scene=r2],[data-scene=result2]) #hero::after{background:none}
+      button:hover {
+        background-color: light-dark(#EAEAEB, #424242);
+      }
 
-/* hàng thẻ ảnh gối nhau */
-html[data-theme=memory]:is([data-scene=home],[data-scene=lobby]) #thumbs{display:flex;justify-content:center;margin:0 0 16px;padding-right:16px;pointer-events:none}
-html[data-theme=memory] #thumbs i{display:block;position:relative;width:76px;height:98px;margin-left:-16px;border:3px solid var(--cream);border-radius:8px;background:no-repeat center/cover;box-shadow:0 10px 22px rgba(0,0,0,.5)}
-html[data-theme=memory] #thumbs i:first-child{margin-left:0}
-html[data-theme=memory] #thumbs i:nth-child(1){background-image:url(pho-co.jpg);background-position:center 55%;z-index:1}
-html[data-theme=memory] #thumbs i:nth-child(2){background-image:url(ao-dai.jpg);background-position:center 30%;z-index:2}
-html[data-theme=memory] #thumbs i:nth-child(3){background-image:url(hoang-hon.jpg);background-position:center 52%;z-index:3}
-html[data-theme=memory] #thumbs i:nth-child(4){background-image:url(dem-nen.jpg);background-position:center 85%;z-index:4}
-html[data-theme=memory] #thumbs i:nth-child(5){background-image:url(pho-co.jpg);background-position:center 55%;z-index:5}
+      .hidden {
+        display: none;
+      }
 
-/* thẻ kính mờ */
-html[data-theme=memory] .card{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));color:var(--cream);border:1px solid rgba(227,176,75,.55);border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-html[data-theme=memory] h2{font:italic 500 26px Lora,serif;color:var(--gold2)}
-html[data-theme=memory] label{color:var(--gold2);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
-html[data-theme=memory] label.opt{text-transform:none;letter-spacing:0;font-weight:500;font-size:17px;color:var(--cream)}
-html[data-theme=memory] input[type=text],html[data-theme=memory] select{font:500 17px Lora,serif;background:rgba(10,12,20,.4);color:var(--cream);border:1px solid rgba(251,243,230,.35);border-radius:12px}
-html[data-theme=memory] input::placeholder{color:rgba(251,243,230,.5)}
-html[data-theme=memory] select option{background:#1d2132;color:var(--cream)}
-html[data-theme=memory] input[type=radio]{accent-color:var(--gold)}
-html[data-theme=memory] button{font:700 17px Lora,serif;padding:8px 22px;background:linear-gradient(180deg,#F0CB7A,#D6A042);color:#1d1507;border:0;border-radius:12px;box-shadow:0 4px 14px rgba(214,160,66,.35)}
-html[data-theme=memory] button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 6px rgba(214,160,66,.35)}
-html[data-theme=memory] button.ghost{background:transparent;color:var(--cream);border:1px solid rgba(251,243,230,.5);box-shadow:none}
-html[data-theme=memory] button.on{background:linear-gradient(180deg,#F0CB7A,#D6A042);color:#1d1507;border-color:transparent}
-html[data-theme=memory] button:focus-visible,html[data-theme=memory] .cell:focus-visible,html[data-theme=memory] input:focus-visible,html[data-theme=memory] select:focus-visible{outline:3px solid var(--gold)}
-html[data-theme=memory] .msg{color:#FF8A92;font-weight:700}
-html[data-theme=memory] .or,html[data-theme=memory] small,html[data-theme=memory] .mut{color:rgba(251,243,230,.68)}
-html[data-theme=memory] .code{font:700 32px Lora,serif;color:var(--gold2);letter-spacing:.14em}
-html[data-theme=memory] #plist li{border-bottom:1px solid rgba(251,243,230,.18)}
-html[data-theme=memory] i.dot{border:1px solid rgba(251,243,230,.6)}
-html[data-theme=memory] .opt{border:1px solid rgba(251,243,230,.25);border-radius:14px;background:rgba(0,0,0,.18);color:var(--cream)}
-html[data-theme=memory] .opt b{color:var(--gold2);font:700 19px Lora,serif}
-html[data-theme=memory] details summary{color:var(--gold2);font-weight:700}
+      /* Loading Spinner Animation */
+      .spinner {
+        margin: 0 auto 1.5rem auto;
+        width: 40px;
+        height: 40px;
+        border: 4px solid light-dark(#f0f0f0, #262626);
+        border-top: 4px solid light-dark(#076eff, #87a9ff); /* Blue color */
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
 
-/* màn chơi */
-html[data-theme=memory] .chip{background:rgba(251,243,230,.94);border:1.5px solid var(--gold);border-radius:99px;color:var(--ink);font-weight:700}
-html[data-theme=memory] .chip small{color:var(--mut)}
-html[data-theme=memory] .sc{font:700 16px Lora,serif;color:var(--red)}
-html[data-theme=memory] #timer{font:700 20px Lora,serif;background:rgba(18,21,31,.7);color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:0 12px}
-html[data-theme=memory] .hud,html[data-theme=memory] #prog{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(227,176,75,.45);color:var(--cream);padding:6px 14px;border-radius:14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html[data-theme=memory] #prog{padding:8px 12px}
-html[data-theme=memory] #combo{color:var(--gold2)}
-html[data-theme=memory] .h{color:#FF6A76;font-size:26px}
-html[data-theme=memory] .h.lost{color:#4A5070}
-html[data-theme=memory] .pr{color:var(--cream)}
-html[data-theme=memory] .pb{background:rgba(251,243,230,.9);border:1px solid rgba(251,243,230,.9);border-radius:0}
-html[data-theme=memory] .pb i{border-radius:0}
-html[data-theme=memory] #banner{background:#2A0D14;color:var(--cream);border:1px solid #F2B8A8;border-radius:10px}
-html[data-theme=memory] #grid{background:var(--cream);border:0;border-radius:0;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 3px rgba(227,176,75,.9),0 0 0 6px rgba(251,243,230,.25)}
-html[data-theme=memory] .cell{font:600 clamp(18px,5.6vw,26px) Lora,Georgia,serif;color:var(--ink);border:1px solid var(--line)}
-html[data-theme=memory] .cell.rb{border-bottom:2px solid var(--ink)}
-html[data-theme=memory] .cell.cb{border-right:2px solid var(--ink)}
-html[data-theme=memory] .cell.peer{background:#F3E4CB}
-html[data-theme=memory] .cell.same{background:#EBCB9A}
-html[data-theme=memory] .cell.sel{background:#F7DC95;box-shadow:inset 0 0 0 2px var(--ink)}
-html[data-theme=memory] .cell.given{color:var(--ink);font-weight:700}
-html[data-theme=memory] .cell.err{background:#F4B9B2;color:#8E1B1B}
-html[data-theme=memory] .st{color:#B07400;text-shadow:none}
-html[data-theme=memory] .n{font:600 clamp(10px,2.8vw,14px) Lora,serif;color:var(--mut)}
-html[data-theme=memory] #ov{background:rgba(251,243,230,.99);color:var(--ink);border-radius:0}
-html[data-theme=memory] #ov .big{font:700 110px/1 Lora,serif;color:var(--red)}
-html[data-theme=memory] #ov h2{font:italic 700 26px Lora,serif;color:var(--red)}
-html[data-theme=memory] #ov .mut,html[data-theme=memory] #ov small{color:var(--mut)}
-html[data-theme=memory] #ov button.ghost{color:var(--ink);border-color:var(--ink)}
-html[data-theme=memory] #ov i.dot{border-color:var(--ink)}
-html[data-theme=memory] #pad button{font:700 20px Lora,serif;padding:8px 0;border-radius:0;background:var(--cream);color:var(--ink);border:0;box-shadow:0 3px 0 rgba(0,0,0,.3)}
-html[data-theme=memory] #pad button:active:not(:disabled){box-shadow:0 1px 0 rgba(0,0,0,.3)}
-html[data-theme=memory] .tools button{font-size:16px;border-radius:0;background:rgba(18,21,31,.55);color:var(--cream);border:1px solid rgba(227,176,75,.7);box-shadow:none}
-html[data-theme=memory] .tools button.on{background:linear-gradient(180deg,#F0CB7A,#D6A042);color:#1d1507;border-color:transparent}
-html[data-theme=memory] .float{font:700 22px Lora,serif;color:var(--red);text-shadow:0 0 3px var(--cream),0 0 3px var(--cream),0 0 3px var(--cream)}
-html[data-theme=memory] .tt{border:1px solid var(--gold);background:var(--night);color:var(--cream);font-weight:700;border-radius:10px}
+      .logo {
+        border-radius: 10px;
+        display: block;
+        margin: 0 auto 2rem auto;
+      }
 
-/* ===== Giao diện "Đồng mall core" (ảnh bạn bè, không cắt ảnh) ===== */
-.mallwall,.mallpic{display:none}
-html[data-theme=mall]{--ink:#3B2A22;--paper:#FFFDF8;--cream:#FFF6E6;--lamp:#FFC76B;--coral:#E8604C;--sage:#3F7A5B;--turq:#1B7F79;--line:#E6D5BA;--mut:#7A6354}
-html[data-theme=mall] body{background:#FFF1DA;color:var(--ink);font:500 18px/1.35 "Baloo 2",system-ui,sans-serif}
-html[data-theme=mall] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-conic-gradient(#FFE6C6 0 25%,#FFF6E8 0 50%) 0 0/64px 64px}
-html[data-theme=mall] body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:26px;z-index:-1;pointer-events:none;border-top:3px solid var(--ink);background:repeating-conic-gradient(#3B2A22 0 25%,#FFF6E6 0 50%) 0 0/26px 26px}
-html[data-theme=mall] #app{padding-top:0;padding-bottom:56px}
-html[data-theme=mall] .top{margin:0 -12px 26px;padding:10px 14px 12px;gap:6px 8px;justify-content:space-between;min-height:56px;align-items:center;position:relative;background:repeating-linear-gradient(90deg,#E8604C 0 26px,#FFF6E6 26px 52px)}
-html[data-theme=mall] .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;filter:drop-shadow(0 3px 0 #3B2A22);background:radial-gradient(circle 13px at 13px 0,#E8604C 98%,transparent) 0 0/52px 12px repeat-x,radial-gradient(circle 13px at 39px 0,#FFF6E6 98%,transparent) 0 0/52px 12px repeat-x}
-html[data-theme=mall] h1{margin:0;flex:0 1 auto;background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:0 16px;box-shadow:0 3px 0 var(--ink)}
-html[data-theme=mall] h1::after{display:none}
-html[data-theme=mall] h1 .px{font:800 22px "Baloo 2",sans-serif;letter-spacing:.04em;color:var(--ink);text-shadow:none}
-html[data-theme=mall] #theme{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);font:700 15px "Baloo 2",sans-serif;padding:0 12px;margin:0}
-html[data-theme=mall] .mallwall{display:block;margin-bottom:12px}
-html[data-theme=mall] .malltag{text-align:center;font:800 15px "Baloo 2",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
-html[data-theme=mall] .mallcol{columns:2;column-gap:12px}
-html[data-theme=mall] .mallcol img{display:block;width:100%;height:auto;break-inside:avoid;margin:0 0 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--ink)}
-html[data-theme=mall] .mallcol img:nth-child(odd){transform:rotate(-1deg)}
-html[data-theme=mall] .mallcol img:nth-child(even){transform:rotate(1deg)}
-html[data-theme=mall] .mallpic{display:block;position:relative;margin:0 0 12px;height:220px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#2B211B;box-shadow:0 5px 0 var(--ink)}
-html[data-theme=mall] .mallpic{width:100%}
-html[data-theme=mall] :is(.wrap,#pad,.tools){max-width:100%}
-html[data-theme=mall] .mallpic[data-o=l]{height:auto;aspect-ratio:4/3}
-html[data-theme=mall] .mallpic[data-o=p]{height:320px}
-html[data-theme=mall] .mallpic .bk{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);object-fit:cover;filter:blur(16px) brightness(.8) saturate(1.1)}
-html[data-theme=mall] .mallpic .fg{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-html[data-theme=mall] img.scene{display:none}
-html[data-theme=mall] .card{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink)}
-html[data-theme=mall] h2{font:800 26px "Baloo 2",sans-serif;color:var(--coral)}
-html[data-theme=mall] label{color:var(--ink);font-weight:700}
-html[data-theme=mall] input[type=text],html[data-theme=mall] select{font:500 18px "Baloo 2",sans-serif;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px}
-html[data-theme=mall] input[type=radio]{accent-color:var(--coral)}
-html[data-theme=mall] button{font:700 18px "Baloo 2",sans-serif;padding:3px 20px;background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink)}
-html[data-theme=mall] button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-html[data-theme=mall] button.ghost{background:var(--paper);color:var(--ink)}
-html[data-theme=mall] button.on{background:var(--sage);color:#fff}
-html[data-theme=mall] button:focus-visible,html[data-theme=mall] .cell:focus-visible,html[data-theme=mall] input:focus-visible,html[data-theme=mall] select:focus-visible{outline:3px solid #2FA39B;outline-offset:2px}
-html[data-theme=mall] .msg{color:#B3261E;font-weight:700}
-html[data-theme=mall] .or,html[data-theme=mall] small,html[data-theme=mall] .mut{color:var(--mut)}
-html[data-theme=mall] .code{font:800 32px "Baloo 2",sans-serif;color:var(--coral);letter-spacing:.12em}
-html[data-theme=mall] #plist li{border-bottom:2px dashed var(--line)}
-html[data-theme=mall] i.dot{border:2px solid var(--ink)}
-html[data-theme=mall] .opt{border:3px solid var(--line);border-radius:16px;background:#FFFAF0;color:var(--ink)}
-html[data-theme=mall] .opt b{color:var(--turq);font:800 20px "Baloo 2",sans-serif}
-html[data-theme=mall] details summary{color:var(--coral);font-weight:700}
-html[data-theme=mall] .chip{background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700}
-html[data-theme=mall] .sc{font:800 16px "Baloo 2",sans-serif;color:var(--coral)}
-html[data-theme=mall] #timer{font:800 22px "Baloo 2",sans-serif;background:var(--lamp);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:0 14px;box-shadow:0 3px 0 var(--ink)}
-html[data-theme=mall] .hud,html[data-theme=mall] #prog{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:6px 12px}
-html[data-theme=mall] #combo{color:var(--turq);font-weight:700}
-html[data-theme=mall] .h{color:var(--coral);font-size:28px}
-html[data-theme=mall] .h.lost{color:#E3D3BC}
-html[data-theme=mall] .pr{color:var(--ink)}
-html[data-theme=mall] .pb{background:#fff;border:2.5px solid var(--ink);border-radius:0}
-html[data-theme=mall] .pb i{border-radius:0}
-html[data-theme=mall] #banner{background:#FFE1D8;border:3px solid var(--coral);color:#7A2318;border-radius:14px}
-html[data-theme=mall] #grid{background:var(--paper);border:4px solid var(--ink);border-radius:0;box-shadow:0 6px 0 var(--ink)}
-html[data-theme=mall] .cell{font:700 clamp(18px,5.6vw,26px) "Baloo 2",system-ui,sans-serif;color:var(--ink);border:1px solid var(--line)}
-html[data-theme=mall] .cell.rb{border-bottom:3px solid var(--ink)}
-html[data-theme=mall] .cell.cb{border-right:3px solid var(--ink)}
-html[data-theme=mall] .cell.peer{background:#FFF0D6}
-html[data-theme=mall] .cell.same{background:#FFE2A8}
-html[data-theme=mall] .cell.sel{background:var(--lamp);box-shadow:inset 0 0 0 3px var(--ink)}
-html[data-theme=mall] .cell.given{color:var(--ink);font-weight:800}
-html[data-theme=mall] .cell.err{background:#FFC9BE;color:#B3261E}
-html[data-theme=mall] .st{color:#E08A00;text-shadow:none}
-html[data-theme=mall] .n{font:600 clamp(10px,2.8vw,14px) "Baloo 2",sans-serif;color:var(--mut)}
-html[data-theme=mall] #ov{background:rgba(255,253,248,.96);color:var(--ink);border-radius:0}
-html[data-theme=mall] #ov .big{font:800 110px/1 "Baloo 2",sans-serif;color:var(--coral)}
-html[data-theme=mall] #pad button{font:800 22px "Baloo 2",sans-serif;padding:0;border-radius:0;aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center}
-html[data-theme=mall] .tools button{background:var(--paper);color:var(--ink);font-size:15px;padding:3px 2px;border-radius:0}
-html[data-theme=mall] .tools button.on{background:var(--sage);color:#fff}
-html[data-theme=mall] #gift small{color:var(--ink)}
-html[data-theme=mall] .float{font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink)}
-html[data-theme=mall] .tt{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;border-radius:14px}
-html[data-theme=mall] :is(h1,#theme,button,input[type=text],select,.card,.opt,.chip,#timer,.hud,#prog,#banner,.mallpic,.mallcol img,.tt,#grid,#ov,.pb,.pb i,#pad button,.tools button){border-radius:0!important}
-</style>
-</head>
-<body>
-<div id="app">
-<div class="top"><h1 id="title" role="link" tabindex="0" title="Về trang chủ"><span class="px">MASTER SUDOKU</span></h1><button id="theme" class="ghost" type="button"></button></div>
-<div id="hero" aria-hidden="true"><div class="hi"></div><div class="ht"><div class="hn">Master Sudoku</div><div class="hs">cùng giải · thi đấu</div></div></div>
-<div id="thumbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      .logo.hidden {
+        display: none;
+      }
 
-<section id="home" class="card">
-  <img class="scene" data-src="can-canh.jpg" alt="Ngôi nhà ngói đỏ" onerror="this.style.display='none'">
-  <div class="mallwall"><div class="malltag">✦ đồng mall core ✦</div><div class="mallcol"><img data-src="voi-rung.jpg" alt="Nhóm bạn chụp ảnh cùng chú voi trong rừng" onerror="this.style.display='none'"><img data-src="ban-cong.jpg" alt="Nhóm bạn trên ban công căn nhà cổ" onerror="this.style.display='none'"><img data-src="hoi-an.jpg" alt="Nhóm bạn ở quán cà phê Hội An" onerror="this.style.display='none'"><img data-src="quan-cafe.jpg" alt="Nhóm bạn ở quán cà phê" onerror="this.style.display='none'"></div></div>
-  <label for="name">Tên của bạn</label>
-  <input id="name" type="text" maxlength="14" autocomplete="nickname" placeholder="Ví dụ: Lan">
-  <div class="row" style="margin-top:14px"><button id="create">Tạo phòng mới</button></div>
-  <div class="or">hoặc vào phòng có sẵn</div>
-  <div class="row"><input id="code" type="text" maxlength="8" placeholder="Mã phòng" aria-label="Mã phòng" style="text-transform:uppercase"><button id="join" class="ghost" style="flex:0 0 auto">Vào phòng</button></div>
-  <p id="homeMsg" class="msg" role="alert"></p>
-</section>
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img
+        class="logo"
+        src="https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png"
+        alt="AI Studio Logo"
+        width="256"
+        height="256"
+      />
+      <div class="spinner"></div>
+      <div id="error-ui" class="hidden">
+        <div class="icon">
+          <svg
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="48px"
+            height="48px"
+            fill="#D73A49"
+          >
+            <path
+              d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"
+            />
+          </svg>
+        </div>
+        <div id="stepOne" class="text-container">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="authInSeparateWindowButton" onclick="redirectToReturnUrl(true)">Authenticate in new window</button>
+          </div>
+        </div>
+        <div id="stepTwo" class="text-container hidden">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="interactButton" onclick="redirectToReturnUrl(false)">Close and continue</button>
+          </div>
+        </div>
+        <div id="stepThree" class="text-container hidden">
+          <h1>Almost there!</h1>
+          <p>
+            Grant permission for the required security cookie below.
+          </p>
+          <div class="button-container">
+            <button id="grantPermissionButton" onclick="grantStorageAccess()">Grant permission</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const AUTH_FLOW_TEST_COOKIE_NAME = '__SECURE-aistudio_auth_flow_may_set_cookies';
+      const COOKIE_VALUE = 'true';
 
-<section id="lobby" hidden>
-  <img class="scene" data-src="can-canh.jpg" alt="Ngôi nhà ngói đỏ" onerror="this.style.display='none'">
-  <div class="mallwall"><div class="malltag">✦ đồng mall core ✦</div><div class="mallcol"><img data-src="voi-rung.jpg" alt="Nhóm bạn chụp ảnh cùng chú voi trong rừng" onerror="this.style.display='none'"><img data-src="ban-cong.jpg" alt="Nhóm bạn trên ban công căn nhà cổ" onerror="this.style.display='none'"><img data-src="hoi-an.jpg" alt="Nhóm bạn ở quán cà phê Hội An" onerror="this.style.display='none'"><img data-src="quan-cafe.jpg" alt="Nhóm bạn ở quán cà phê" onerror="this.style.display='none'"></div></div>
-  <div class="card">
-    <small>Mã phòng</small>
-    <div class="row" style="align-items:center"><span class="code" id="roomCode"></span><button id="copy" class="ghost" style="flex:0 0 auto">Sao chép link</button></div>
-    <ul id="plist"></ul>
-    <small id="count"></small>
-  </div>
-  <div class="card">
-    <h2>Cài đặt ván</h2>
-    <label class="opt"><input type="radio" name="mode" value="1"><span><b>Cùng giải một bảng (tối đa 3 người)</b>Điền chung một bảng, mỗi người một màu và có 5 lượt sai riêng. Hơn một nửa số người hết lượt thì cả nhóm thua.</span></label>
-    <label class="opt"><input type="radio" name="mode" value="2"><span><b>Thi đấu (tối đa 3 người)</b>Mỗi người một bảng riêng, cùng một đề, 5 lượt sai riêng. Ai điền đúng hết trước thì thắng. Đủ 3 người mà 2 người hết lượt thì người còn lại thắng ngay.</span></label>
-    <label class="opt"><input type="radio" name="mode" value="3"><span><b>Thi đấu nhiều người</b>Không giới hạn số người. Luật như thi đấu: mỗi người một bảng riêng, ai xong trước thắng ván.</span></label>
-    <label class="opt"><input type="radio" name="mode" value="4"><span><b>Cùng giải nhiều người</b>Không giới hạn số người, cùng điền một bảng. Luật như cùng giải, kể cả combo và ô thưởng.</span></label>
-    <small id="capnote" hidden>Phòng đang có hơn 3 người nên chỉ chọn được hai chế độ nhiều người.</small>
-    <label for="diff">Độ khó</label>
-    <select id="diff"><option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option><option value="master">Master (chỉ cho 18 số)</option></select>
-    <details><summary>Luật chơi</summary><ul>
-      <li>Mọi chế độ: +10 điểm mỗi ô đúng, +20 khi hoàn thành một hàng, cột hoặc khối. Chơi 2 ván, tổng điểm cao nhất thắng cả phòng.</li>
-      <li>Cùng giải (chế độ 1 và nhiều người): mỗi người 5 lượt sai, hơn một nửa số người hết lượt thì cả nhóm thua (phòng 3 người: 2 người). Cả nhóm điền đúng liên tiếp 3 ô thì người hết lượt được hồi 1 tim. Ô có ★ điền đúng được cả nhóm +1 tim. Cả nhóm thắng thì mỗi người +50 điểm.</li>
-      <li>Thi đấu (chế độ 2 và nhiều người): mỗi người 5 lượt sai, sai 5 lần là bị loại. Ai điền đúng hết trước được +100 điểm. Thanh tiến độ cho biết ai đang dẫn, không hiện số. Phòng đủ 3 người mà 2 người bị loại thì người còn lại thắng ván ngay.</li>
-      <li>Tặng mạng (mọi chế độ): đưa 1 tim của mình cho người khác, tối đa 2 tim mỗi ván, và bạn phải còn ít nhất 2 tim.</li>
-      <li>Gợi ý: điền sẵn đáp án đúng vào ô đang chọn, chỉ 1 lần mỗi người mỗi ván, ô gợi ý không được điểm. Độ khó Master không có gợi ý.</li>
-      <li>Master: đề chỉ cho sẵn 18 số, đặt ở các vị trí bất kì, vẫn chỉ có đúng một lời giải.</li></ul></details>
-    <div style="margin-top:14px"><button id="start">Bắt đầu</button><p id="wait" class="mut" hidden>Chờ chủ phòng bắt đầu ván…</p></div>
-  </div>
-  <button id="leave" class="ghost">Rời phòng</button>
-</section>
+      function getCookie(name) {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          let cookie = cookies[i].trim();
+          if (cookie.startsWith(name + '=')) {
+            return cookie.substring(name.length + 1);
+          }
+        }
+        return null;
+      }
 
-<section id="game" hidden>
-  <figure class="mallpic" id="mallpic" hidden style="margin-left:0;margin-right:0"><img class="bk" alt="" aria-hidden="true"><img class="fg" alt="Ảnh kỷ niệm của nhóm bạn"></figure>
-  <div class="bar"><div class="chips" id="chips"></div><div id="timer">00:00</div></div>
-  <div class="hud"><span id="hlabel"></span><span id="hearts" aria-live="polite"></span><span id="combo"></span></div>
-  <div id="prog" hidden></div>
-  <div id="banner" hidden></div>
-  <div class="wrap" id="wrap"><div id="grid" role="grid" aria-label="Bảng Sudoku"></div><div id="ov" hidden></div></div>
-  <div id="pad"></div>
-  <div class="tools"><button id="erase" class="ghost">Xóa ô</button><button id="note" class="ghost">Ghi chú: tắt</button><button id="hint" class="ghost" hidden>Gợi ý</button></div>
-  <div class="tools" id="gift" hidden></div>
-  <div class="tools"><button id="leaveG" class="ghost" type="button">Rời phòng</button></div>
-</section>
-</div>
+      function setAuthFlowTestCookie() {
+        // Set the cookie's TTL to 1 minute. This is a short lived cookie because it is only used
+        // when the user does not have an auth token or their auth token needs to be reset.
+        // Making this cookie too long-lived allows the user to get into a state where they can't
+        // mint a new auth token.
+        document.cookie = `${AUTH_FLOW_TEST_COOKIE_NAME}=${COOKIE_VALUE}; Path=/; Secure; SameSite=None; Domain=${window.location.hostname}; Partitioned; Max-Age=60;`;
+      }
 
-<canvas id="fw" aria-hidden="true"></canvas>
-<div id="toast" aria-live="polite"></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script>
-/* ===== DÁN CẤU HÌNH FIREBASE CỦA BẠN VÀO ĐÂY ===== */
-const firebaseConfig = {
-  apiKey: "AIzaSyAvq57eP-G-SQ4yQgNPos6_Z_SesNGdigg",
-  authDomain: "sudoku-bfe5e.firebaseapp.com",
-  databaseURL: "https://sudoku-bfe5e-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "sudoku-bfe5e",
-  storageBucket: "sudoku-bfe5e.firebasestorage.app",
-  messagingSenderId: "39906463047",
-  appId: "1:39906463047:web:7c3ff3c6067542478cd062"
-};
-/* ================================================== */
+      /**
+       * Returns true if the test cookie is set, false otherwise.
+       */
+      function authFlowTestCookieIsSet() {
+        return getCookie(AUTH_FLOW_TEST_COOKIE_NAME) === COOKIE_VALUE;
+      }
 
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const PCS={mall:['#D64532','#1B8F88','#7A55C9','#2F6FD0','#D9800F','#3C8C4A','#C93A86','#8A5A3A'],glitter:['#d6336c','#6f4cc4','#0f8b8d','#e08600','#2f6fd0','#4f9d3a','#9a6b4f','#b3267a'],terra:['#B5472A','#2F6B3A','#8A5E00','#2C4F7C','#7A3B6E','#2F7F7A','#6B4A3A','#B03060'],memory:['#B3202A','#2B6F96','#B07400','#3E7C4A','#7A3B6E','#1F8A83','#C25B2A','#5A5FA8']},THEMES={mall:'Đồng mall core',memory:'Khánh Chi',glitter:'Linh Chi',terra:'Hiên An'},ORDER=Object.keys(THEMES),ROUNDS=2;
-const PC=[...PCS.mall];
-let theme=store.get('sdk_theme2');if(!THEMES[theme])theme='mall';
-function setScene(){
-  let sc='home';
-  if(R){const r=(R.round||1)>=2?2:1;sc=R.status==='lobby'?'lobby':R.status==='done'?'result'+r:'r'+r;}
-  document.documentElement.dataset.scene=sc;
-  mallPic();
-}
-const MALLSET=[['voi-rung.jpg','l'],['hoi-an.jpg','p'],['quan-cafe.jpg','l'],['ban-cong.jpg','p']];
-let mallCur=null;
-function mallRandom(){let n;do{n=MALLSET[Math.random()*MALLSET.length|0];}while(mallCur&&n[0]===mallCur[0]);mallCur=n;}
-function mallPic(){
-  const f=$('#mallpic'),sc=document.documentElement.dataset.scene,m=/^(r|result)\d$/.test(sc)?(mallCur||(mallRandom(),mallCur)):null;
-  if(theme!=='mall'||!m){f.hidden=true;f.querySelectorAll('img').forEach(i=>i.removeAttribute('src'));return;}
-  f.dataset.o=m[1];f.hidden=false;
-  f.querySelectorAll('img').forEach(i=>{if(i.getAttribute('src')!==m[0])i.setAttribute('src',m[0]);});
-}
-function mallWall(){
-  document.querySelectorAll('.mallcol').forEach(c=>{const k=[...c.children];for(let i=k.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[k[i],k[j]]=[k[j],k[i]];}k.forEach(x=>c.appendChild(x));});
-  document.querySelectorAll('.mallcol img').forEach(i=>{
-    if(theme==='mall'){if(i.getAttribute('src')!==i.dataset.src){i.style.display='';i.setAttribute('src',i.dataset.src);}}
-    else i.removeAttribute('src');});
-}
-function applyTheme(){
-  document.documentElement.dataset.theme=theme;PC.splice(0,8,...PCS[theme]);$('#theme').textContent='Giao diện: '+THEMES[theme];
-  document.querySelectorAll('img.scene').forEach(i=>{
-    i.style.display='';
-    if(theme==='terra')i.setAttribute('src',i.dataset.src);else i.removeAttribute('src');});
-  setScene();mallWall();mallPic();
-}
-const REMOVE={easy:45,medium:51,hard:56};
-/* Master: 3 đề 17 số có đúng một lời giải; mỗi ván thêm 1 số bất kì, rồi xáo hàng, cột, chữ số để thành đề 18 số mới */
-const MASTER=[['000000010400000000020000000000050407008000300001090000300400200050100000000806000','693784512487512936125963874932651487568247391741398625319475268856129743274836159'],['000000012000035000000600070700000300000400800100000000000120000080000040050000600','673894512912735486845612973798261354526473891134589267469128735287356149351947628'],['000000000000003085001020000000507000004000100090000000500000073002010000000040009','987654321246173985351928746128537694634892157795461832519286473472319568863745219']];
-function genMaster(){
-  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
-  const [bp,bs]=MASTER[Math.random()*MASTER.length|0],dg=sh([1,2,3,4,5,6,7,8,9]),tr=Math.random()<.5;
-  const q=bp.split('').map(Number),emp=[];q.forEach((v,i)=>{if(!v)emp.push(i);});
-  const e=emp[Math.random()*emp.length|0];q[e]=+bs[e];
-  const ord=()=>sh([0,1,2]).flatMap(b=>sh([0,1,2]).map(k=>b*3+k)),rm=ord(),cm=ord(),p=[],s=[];
-  for(let r=0;r<9;r++)for(let c=0;c<9;c++){
-    const a=rm[r],b=cm[c],i=tr?b*9+a:a*9+b;
-    p.push(q[i]?dg[q[i]-1]:0);s.push(dg[+bs[i]-1]);
-  }
-  return{p:p.join(''),s:s.join('')};
-}
+      /**
+       * Returns the return_url query param as a URL if it has the same scheme and origin as this
+       * page, or null otherwise. The auth script only sends users here with a return url on the
+       * applet's own origin, so any other url (another site, or a scheme such as javascript:,
+       * data: or blob:) is rejected.
+       */
+      function getSameOriginReturnUrl() {
+        const returnUrlStr = new URLSearchParams(window.location.search).get('return_url');
+        if (!returnUrlStr) {
+          return null;
+        }
+        let returnUrl;
+        try {
+          returnUrl = new URL(returnUrlStr);
+        } catch (err) {
+          return null;
+        }
+        if (
+          returnUrl.protocol !== window.location.protocol ||
+          returnUrl.origin !== window.location.origin
+        ) {
+          return null;
+        }
+        return returnUrl;
+      }
 
-let db,rref,code,R=null,off=0,sel=-1,noteMode=false,notes=[],mine=[],gameKey=null,completing=false,lastOv='',prev=null,prevLives=null;
-let pid=store.get('sdk_pid');if(!pid){pid='p'+Math.random().toString(36).slice(2,11);store.set('sdk_pid',pid);}
-const now=()=>Date.now()+off;
-const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+      /**
+       * Redirects to the return url. If autoClose is true, then the return url will be opened in a
+       * new window, and it will be closed automatically when the page loads.
+       * Options:
+       *   storageAccessGranted: if true, appends __storage_access_granted=1 to
+       *   the return url so the Lua auth script can set the test cookie
+       *   server-side (needed for Safari/iOS where document.cookie is blocked).
+       */
+      async function redirectToReturnUrl(autoClose, storageAccessGranted = false) {
+        const returnUrl = getSameOriginReturnUrl();
+        if (!returnUrl) {
+          console.error('Return URL blocked: it must be on the same origin as this page');
+          return;
+        }
 
-/* ---------- Sinh đề Sudoku ---------- */
-function cand(g,i){const r=i/9|0,c=i%9;let m=0;for(let k=0;k<9;k++){m|=1<<g[r*9+k];m|=1<<g[k*9+c];}
-  const br=r-r%3,bc=c-c%3;for(let a=0;a<3;a++)for(let b=0;b<3;b++)m|=1<<g[(br+a)*9+bc+b];return ~m&0x3fe;}
-function search(g,lim,rand,out){
-  let best=-1,bc=10,bm=0;
-  for(let i=0;i<81;i++)if(!g[i]){const m=cand(g,i);let c=0;for(let x=m;x;x&=x-1)c++;if(c<bc){bc=c;best=i;bm=m;if(!c)return 0;}}
-  if(best<0){if(out)out.push(g.join(''));return 1;}
-  const ds=[];for(let d=1;d<10;d++)if(bm&(1<<d))ds.push(d);
-  if(rand)for(let i=ds.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ds[i],ds[j]]=[ds[j],ds[i]];}
-  let t=0;for(const d of ds){g[best]=d;t+=search(g,lim-t,rand,out);if(t>=lim)break;}
-  g[best]=0;return t;
-}
-function gen(diff){
-  if(diff==='master')return genMaster();
-  const out=[];search(Array(81).fill(0),1,true,out);const s=out[0];
-  const p=s.split('').map(Number),ord=[...Array(81).keys()].sort(()=>Math.random()-.5);
-  let rm=0;for(const i of ord){if(rm>=REMOVE[diff])break;const v=p[i];p[i]=0;if(search(p.slice(),2,false)===1)rm++;else p[i]=v;}
-  return{p:p.join(''),s};
-}
+        if (storageAccessGranted) {
+          returnUrl.searchParams.set('__storage_access_granted', '1');
+        }
 
-/* ---------- Màn hình & phòng ---------- */
-function show(v){for(const id of['home','lobby','game'])$('#'+id).hidden=id!==v;}
-function msg(t){$('#homeMsg').textContent=t||'';}
-function getName(){const n=$('#name').value.trim().slice(0,14);if(!n){msg('Hãy nhập tên trước.');return null;}store.set('sdk_name',n);return n;}
+        if (autoClose) {
+          returnUrl.searchParams.set('__auto_close', '1');
+          const url = new URL(window.location.href);
+          url.searchParams.set('return_url', returnUrl.toString());
+          // Land on the cookie check page first, so the user can interact with it before proceeding
+          // to the return url where cookies can be set.
+          window.open(url.toString(), '_blank');
+          const hasAccess = await document.hasStorageAccess();
+          document.querySelector('#stepOne').classList.add('hidden');
+          if (!hasAccess) {
+            document.querySelector('#stepThree').classList.remove('hidden');
+          } else {
+            window.location.reload();
+          }
+        } else {
+          window.location.href = returnUrl.toString();
+        }
+      }
 
-function init(){
-  applyTheme();buildGrid();buildPad();
-  if(!/firebase/.test(firebaseConfig.databaseURL)){msg('Chưa dán cấu hình Firebase vào file index.html.');$('#create').disabled=$('#join').disabled=true;return;}
-  firebase.initializeApp(firebaseConfig);db=firebase.database();
-  db.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);
-  $('#name').value=store.get('sdk_name')||'';
-  const h=location.hash.slice(1).toUpperCase();if(h){$('#code').value=h;if($('#name').value)join(h);}
-}
-async function create(){
-  if(!getName())return;msg('');
-  try{
-    let c;for(;;){c=Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');
-      if(!(await db.ref('rooms/'+c).once('value')).exists())break;}
-    await db.ref('rooms/'+c).set({host:pid,status:'lobby',config:{mode:1,diff:'medium'},created:Date.now()});
-    join(c);
-  }catch(e){msg('Lỗi kết nối: '+e.message);}
-}
-async function join(c){
-  const n=getName();if(!n)return;c=String(c).trim().toUpperCase();msg('');
-  try{
-    const r=db.ref('rooms/'+c);
-    const sn=await r.once('value');if(!sn.exists()){msg('Không tìm thấy phòng '+c+'.');return;}
-    const cap=((sn.val().config||{}).mode||1)>=3?1e9:3;
-    const res=await r.child('players').transaction(cur=>{cur=cur||{};
-      if(cur[pid]){cur[pid].name=n;return cur;}
-      const k=Object.keys(cur);if(k.length>=cap)return;
-      const used=k.map(x=>cur[x].color);
-      const fc=[0,1,2,3,4,5,6,7].find(x=>!used.includes(x));cur[pid]={name:n,color:fc===undefined?k.length%8:fc,t:Date.now()};return cur;});
-    if(!res.committed){msg('Phòng đã đủ người (chế độ này tối đa 3 người).');return;}
-    if(rref)rref.off();
-    code=c;rref=r;history.replaceState(null,'','#'+c);rref.on('value',onData);
-  }catch(e){msg('Lỗi kết nối: '+e.message);}
-}
-function leave(m){
-  if(rref)rref.off();rref=null;R=null;gameKey=null;code=null;
-  history.replaceState(null,'',location.pathname);show('home');msg(m||'');setScene();
-}
-function onData(s){
-  R=s.val();setScene();
-  if(!R){leave('Phòng không còn tồn tại.');return;}
-  if(R.status==='lobby'){gameKey=null;show('lobby');renderLobby();return;}
-  if(gameKey!==R.startAt)newGame();
-  show('game');renderGame();checkDone();
-}
+      /**
+       * Grants the browser permission to set cookies. If successful, then it redirects to the
+       * return url.
+       */
+      async function grantStorageAccess() {
+        try {
+          await document.requestStorageAccess();
+          // Recent Safari/iOS versions block document.cookie entirely in
+          // cross-site iframes, even after requestStorageAccess(). Only
+          // server-side Set-Cookie headers work. Signal to the Lua auth script
+          // via query param so it can set the test cookie server-side.
+          redirectToReturnUrl(false, /* storageAccessGranted= */ true);
+        } catch (err) {
+          console.log('error after button click: ', err);
+        }
+      }
 
-/* ---------- Sảnh ---------- */
-function renderLobby(){
-  $('#roomCode').textContent=code;
-  const ps=R.players||{},ks=Object.keys(ps),host=R.host===pid,c=R.config||{mode:1,diff:'medium'};
-  $('#plist').innerHTML=ks.map(k=>`<li><i class="dot" style="background:${PC[ps[k].color]}"></i><span>${esc(ps[k].name)}</span>${k===R.host?'<small>chủ phòng</small>':''}${k===pid?'<small>bạn</small>':''}</li>`).join('');
-  $('#count').textContent=ks.length+((c.mode||1)>=3?'':'/3')+' người trong phòng';
-  document.querySelectorAll('input[name=mode]').forEach(x=>{x.checked=+x.value===c.mode;x.disabled=!host||(+x.value<=2&&ks.length>3);});
-  $('#capnote').hidden=ks.length<=3;
-  $('#diff').value=c.diff;$('#diff').disabled=!host;
-  $('#start').hidden=!host;$('#wait').hidden=host;
-}
-function startGame(round){
-  const c=round===1?R.config:{mode:R.mode,diff:R.diff};
-  const b=$('#start');if(round===1){b.disabled=true;b.textContent='Đang tạo đề…';}
-  setTimeout(()=>{const g=gen(c.diff);
-    const emp=[];for(let i=0;i<81;i++)if(g.p[i]==='0')emp.push(i);
-    emp.sort(()=>Math.random()-.5);
-    const u={status:'playing',round,mode:c.mode,diff:c.diff,puzzle:g.p,solution:g.s,startAt:now()+3500,cells:null,boards:null,winner:null,elapsed:null,wrongs:null,outAt:null,loser:null,result:null,streak:null,starClaim:null,gifts:null,hints:null,byElim:null,stars:(c.mode===1||c.mode===4)?emp.slice(0,4+Math.floor(Object.keys(R.players||{}).length/4)).sort((a,b)=>a-b).join(','):null};
-    if(round===1){u.scores=null;u.base=null;}else u.base=R.scores||{};
-    rref.update(u);b.disabled=false;b.textContent='Bắt đầu';},30);
-}
-const start=()=>startGame(1);
-function again(){rref.update({status:'lobby',puzzle:null,solution:null,cells:null,boards:null,winner:null,elapsed:null,startAt:null,mode:null,wrongs:null,outAt:null,loser:null,result:null,round:null,scores:null,base:null,stars:null,streak:null,starClaim:null,gifts:null,hints:null,byElim:null});}
+      /**
+       * Verifies that the browser can set cookies. If it can, then it redirects to the return url.
+       * If it can't, then it shows the error UI.
+       */
+      function verifyCanSetCookies() {
+        setAuthFlowTestCookie();
+        if (authFlowTestCookieIsSet()) {
+          // Check if we are on the auto-close flow, and if so show the interact button.
+          const returnUrl = getSameOriginReturnUrl();
+          const autoClose = returnUrl !== null && returnUrl.searchParams.has('__auto_close');
+          if (autoClose) {
+            document.querySelector('#stepOne').classList.add('hidden');
+            document.querySelector('#stepTwo').classList.remove('hidden');
+          } else {
+            redirectToReturnUrl(false);
+            return;
+          }
+        }
+        // The cookie could not be set, so initiate the recovery flow.
+        document.querySelector('.logo').classList.add('hidden');
+        document.querySelector('.spinner').classList.add('hidden');
+        document.querySelector('#error-ui').classList.remove('hidden');
+      }
 
-/* ---------- Ván chơi ---------- */
-const given=i=>R.puzzle[i]!=='0';
-function val(i){if(given(i))return +R.puzzle[i];if(COOP())return(R.cells&&R.cells[i]&&R.cells[i].v)||0;return mine[i]||0;}
-const playing=()=>R.status==='playing'&&now()>=R.startAt;
-const wrongs=()=>(R.wrongs&&R.wrongs[pid])||0;
-const COOP=()=>R.mode===1||R.mode===4;
-const maxW=()=>5;
-const GIFT_MAX=2,HINT_MAX=1;
-const isOut=()=>wrongs()>=maxW();
-const outList=()=>Object.keys(R.players||{}).filter(k=>((R.wrongs&&R.wrongs[k])||0)>=maxW());
-const needOut=()=>Math.floor(Object.keys(R.players||{}).length/2)+1;
-let prevUnits=null,cele={},prevW=null,prevStars=0,prevSc=null,bumpUntil={};
-const UNITS=[];
-for(let r=0;r<9;r++)UNITS.push({t:'Hàng',n:r+1,c:[...Array(9)].map((_,k)=>r*9+k)});
-for(let c=0;c<9;c++)UNITS.push({t:'Cột',n:c+1,c:[...Array(9)].map((_,k)=>k*9+c)});
-for(let b=0;b<9;b++){const br=(b/3|0)*3,bc=(b%3)*3;UNITS.push({t:'Khối',n:b+1,c:[...Array(9)].map((_,k)=>(br+(k/3|0))*9+bc+k%3)});}
-const unitDone=u=>u.c.every(i=>val(i)===+R.solution[i]);
-const starSet=()=>new Set((R.stars||'').split(',').filter(Boolean).map(Number));
-function toast(m){const d=document.createElement('div');d.className='tt';d.textContent=m;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2800);}
-function floatAt(x,y,t,delay){const f=document.createElement('div');f.className='float';f.textContent=t;f.style.left=x+'%';f.style.top=y+'%';f.style.transform='translate(-50%,-50%)';if(delay)f.style.animationDelay=delay+'ms';$('#wrap').appendChild(f);setTimeout(()=>f.remove(),1600+(delay||0));}
-const floatAtCell=(i,t)=>floatAt((i%9+.5)/9*100,((i/9|0)+.5)/9*100,t);
-function floatAtUnit(u,t){let x=0,y=0;u.c.forEach(i=>{x+=i%9+.5;y+=(i/9|0)+.5;});floatAt(x/81*100,y/81*100,t);}
-const addScore=n=>rref.child('scores/'+pid).transaction(v=>(v||0)+n);
-const sameUnit=(a,b)=>(a/9|0)===(b/9|0)||a%9===b%9||((a/9|0)/3|0)===((b/9|0)/3|0)&&((a%9)/3|0)===((b%9)/3|0);
-
-function newGame(){
-  mallRandom();gameKey=R.startAt;prev=null;prevLives=null;prevUnits=null;cele={};prevW=null;prevStars=0;prevSc=null;bumpUntil={};document.querySelectorAll('.float').forEach(x=>x.remove());notes=Array(81).fill(0);sel=-1;noteMode=false;completing=false;lastOv='';
-  const b=!COOP()&&R.boards&&R.boards[pid];
-  mine=(b||R.puzzle).split('').map(Number);
-  $('#note').textContent='Ghi chú: tắt';$('#note').classList.remove('on');
-  mallPic();
-}
-function buildGrid(){
-  const g=$('#grid');
-  for(let i=0;i<81;i++){const e=document.createElement('div'),r=i/9|0,c=i%9;
-    e.dataset.b='cell'+(r%3===2&&r<8?' rb':'')+(c%3===2&&c<8?' cb':'');e.dataset.i=i;e.setAttribute('role','gridcell');g.appendChild(e);}
-  g.addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c||!R)return;sel=+c.dataset.i;renderGame();});
-}
-function buildPad(){
-  const p=$('#pad');for(let d=1;d<=9;d++){const b=document.createElement('button');b.className='ghost';b.textContent=d;b.onclick=()=>setVal(d);p.appendChild(b);}
-}
-const noteHtml=m=>'<div class="n">'+[...Array(9)].map((_,k)=>`<b>${m&(1<<(k+1))?k+1:''}</b>`).join('')+'</div>';
-
-function hit(){
-  for(const id of['wrap','hearts']){const w=$('#'+id);w.classList.remove('hit');void w.offsetWidth;w.classList.add('hit');}
-}
-function renderGame(){
-  const cells=$('#grid').children,sv=sel>=0?val(sel):0,ps=R.players||{},mw=maxW(),stars=starSet(),claimed=R.starClaim||{},tn=Date.now(),w=R.wrongs||{},sc=R.scores||{};
-  const dn=new Set();UNITS.forEach((u,k)=>{if(unitDone(u))dn.add(k);});
-  if(prevUnits)dn.forEach(k=>{if(!prevUnits.has(k)){const u=UNITS[k];u.c.forEach((j,n)=>{cele[j]={until:tn+1500,d:n*0.06};});floatAtUnit(u,u.t+' '+u.n+'!');}});
-  prevUnits=dn;
-  for(let i=0;i<81;i++){
-    const e=cells[i],v=val(i),g=given(i);let x=e.dataset.b,col='';
-    if(sel>=0){if(i===sel)x+=' sel';else if(sameUnit(i,sel))x+=' peer';if(sv&&v===sv&&i!==sel)x+=' same';}
-    if(g)x+=' given';
-    else if(v){
-      const bad=v!==+R.solution[i];
-      if(bad)x+=' err';
-      else if(COOP()){const p=ps[R.cells[i].p];col=p?PC[p.color]:'';}
-      else col=ps[pid]?PC[ps[pid].color]:'';
-      if(prev&&prev[i]!==v)x+=bad?' shake':' pop';
-    }
-    if(cele[i]&&cele[i].until>tn){x+=' cele';e.style.setProperty('--d',cele[i].d+'s');}
-    e.className=x;e.style.color=col;
-    e.innerHTML=(v?v:(notes[i]?noteHtml(notes[i]):''))+(stars.has(i)&&!claimed[i]?'<i class="st">★</i>':'');
-  }
-  prev=Array.from({length:81},(_,i)=>val(i));
-  const left=mw-Math.min(mw,wrongs());
-  $('#hlabel').textContent='Lượt sai còn lại';
-  $('#hearts').innerHTML='<b class="h">♥</b>'.repeat(left)+'<b class="h lost">♥</b>'.repeat(mw-left);
-  if(prevLives!==null&&left<prevLives)hit();
-  prevLives=left;
-  if(COOP()){const st=Math.min(3,R.streak||0);$('#combo').textContent='Combo '+'◆'.repeat(st)+'◇'.repeat(3-st);}else $('#combo').textContent='';
-  const cl=Object.values(claimed).filter(Boolean).length;
-  if(prevW&&COOP()){
-    for(const k of Object.keys(ps))if((prevW[k]||0)>=mw&&(w[k]||0)<mw)toast(ps[k].name+' được hồi sinh và chơi lại được!');
-    if(cl>prevStars)toast('★ Ô thưởng! Cả nhóm được +1 tim');
-  }
-  prevW={...w};prevStars=cl;
-  const bn=$('#banner');
-  if(R.status==='playing'&&isOut()){bn.hidden=false;
-    bn.textContent=COOP()?`Bạn đã hết lượt sai nên chưa điền được. Cả nhóm điền đúng liên tiếp 3 ô để cứu bạn! (Cả nhóm thua nếu có thêm ${Math.max(1,needOut()-outList().length)} người nữa hết lượt.)`:'Bạn đã hết lượt và bị loại. Chờ ván kết thúc…';}else bn.hidden=true;
-  const pr=$('#prog');
-  if(!COOP()){
-    let t=0;for(let i=0;i<81;i++)if(R.puzzle[i]==='0')t++;
-    pr.hidden=false;
-    pr.innerHTML=Object.keys(ps).map(k=>{const b=k===pid?mine.join(''):((R.boards&&R.boards[k])||R.puzzle);let f=0;
-      for(let i=0;i<81;i++)if(R.puzzle[i]==='0'&&b[i]===R.solution[i])f++;
-      return `<div class="pr"><span>${esc(ps[k].name)}</span><div class="pb"><i style="width:${Math.round(f/t*100)}%;background:${PC[ps[k].color]}"></i></div></div>`;}).join('');
-  }else pr.hidden=true;
-  if(prevSc)for(const k of Object.keys(ps))if((sc[k]||0)>(prevSc[k]||0))bumpUntil[k]=tn+600;
-  prevSc={...sc};
-  let h='';
-  for(const k of Object.keys(ps)){
-    const lf=mw-Math.min(mw,w[k]||0),ex=COOP()?` <small>${lf}♥</small>`:'';
-    h+=`<span class="chip"><i class="dot" style="background:${PC[ps[k].color]}"></i>${esc(ps[k].name)}${k===pid?' (bạn)':''}${ex} <b class="sc${bumpUntil[k]>tn?' bump':''}">${sc[k]||0}</b></span>`;
-  }
-  $('#chips').innerHTML=h;
-  renderExtras();
-  if(R.status==='done'){setOv(resultHtml());checkFireworks();}tick();
-}
-function resultHtml(){
-  const ps=R.players||{},sc=R.scores||{},bs=R.base||{},rd=R.round||1,fin=rd>=ROUNDS;
-  const cnt=k=>{let n=0;for(let i=0;i<81;i++){const c=R.cells&&R.cells[i];if(c&&c.p===k&&c.v===+R.solution[i])n++;}return n;};
-  const wr=k=>(R.wrongs&&R.wrongs[k])||0;
-  let h='',detail;
-  if(COOP()){
-    if(R.result==='lose'){const l=ps[R.loser];
-      h=`<h2>Hết lượt! Cả nhóm thua</h2><p>${l?esc(l.name)+' là người làm cả nhóm thua':'Đã đủ số người hết lượt sai'} (hết ${maxW()} lượt sai).</p>`;}
-    else h=`<h2>Cả nhóm đã giải xong!</h2><p>Thời gian: <b class="px">${fmt(R.elapsed||0)}</b> · mỗi người +50 điểm</p>`;
-    detail=k=>`${cnt(k)} ô đúng · sai ${wr(k)}/${maxW()}${k===R.loser&&R.result==='lose'?' ✖':''}`;
-  }else{
-    const w=ps[R.winner];
-    h=w&&R.byElim?`<h2>${esc(w.name)} thắng ván!</h2><p>Hai người còn lại đã hết lượt sai · +100 điểm</p>`:w?`<h2>${esc(w.name)} thắng ván!</h2><p>Thời gian: <b class="px">${fmt(R.elapsed||0)}</b> · +100 điểm</p>`:'<h2>Không ai thắng ván</h2><p>Cả phòng đều hết lượt sai.</p>';
-    detail=k=>{const b=(R.boards&&R.boards[k])||R.puzzle;let f=0,t=0;for(let i=0;i<81;i++)if(R.puzzle[i]==='0'){t++;if(b[i]===R.solution[i])f++;}
-      return `${f}/${t} ô đúng${wr(k)>=maxW()?' · bị loại':''}`;};
-  }
-  const ks=Object.keys(ps).sort((a,b)=>(sc[b]||0)-(sc[a]||0));
-  h+=`<p class="mut">Điểm sau ván ${rd}/${ROUNDS}</p><ul>`+ks.map(k=>`<li><i class="dot" style="background:${PC[ps[k].color]}"></i>${esc(ps[k].name)}: <b>${sc[k]||0}</b> <small>(+${(sc[k]||0)-(bs[k]||0)}) ${detail(k)}</small></li>`).join('')+'</ul>';
-  if(fin){const top=sc[ks[0]]||0,win=ks.filter(k=>(sc[k]||0)===top);
-    h+=win.length===1?`<h2>${esc(ps[win[0]].name)} thắng cả phòng!</h2>`:'<h2>Hòa điểm!</h2>';}
-  h+=R.host===pid?(fin?'<button id="again">Series mới</button>':`<button id="next">Ván ${rd+1}</button>`):'<p class="mut">Chờ chủ phòng…</p>';
-  return h+'<button id="leave2" class="ghost">Rời phòng</button>';
-}
-function setOv(h){const o=$('#ov');if(h===null){o.hidden=true;lastOv='';return;}o.hidden=false;if(h!==lastOv){o.innerHTML=h;lastOv=h;}}
-function tick(){
-  if(!R||R.status==='lobby'||!R.startAt)return;
-  const t=now()-R.startAt;
-  if(R.status==='playing'){
-    if(t<0){$('#timer').textContent='00:00';setOv(`<div class="big">${Math.ceil(-t/1000)}</div><p class="mut">Chuẩn bị…</p>`);}
-    else{$('#timer').textContent=fmt(t);setOv(null);}
-  }else $('#timer').textContent=fmt(R.elapsed||0);
-}
-function onCorrect(i){
-  const done=UNITS.filter(u=>u.c.includes(i)&&unitDone(u)),pts=10+done.length*20;
-  floatAtCell(i,'+'+pts);addScore(pts);
-  if(COOP()){
-    if(starSet().has(i)&&!(R.starClaim&&R.starClaim[i]))
-      rref.child('starClaim/'+i).transaction(c=>c?undefined:pid,(e,ok)=>{if(ok)starBonus();});
-    rref.child('streak').transaction(n=>(n||0)+1,(e,ok,sn)=>{if(ok&&sn.val()>=3)tryRevive();});
-  }
-}
-function starBonus(){
-  const u={},w=R.wrongs||{};
-  for(const k of Object.keys(R.players||{})){const o=w[k]||0,n=Math.max(0,o-1);u['wrongs/'+k]=n||null;if(o>=maxW())u['outAt/'+k]=null;}
-  addScore(20);rref.update(u);
-}
-function tryRevive(){
-  const o=outList();if(!o.length)return;
-  const ot=R.outAt||{};o.sort((a,b)=>(ot[a]||0)-(ot[b]||0));
-  rref.update({['wrongs/'+o[0]]:maxW()-1,['outAt/'+o[0]]:null,streak:0});
-}
-function setVal(d){
-  if(sel<0||!R||!playing()||isOut())return;
-  const i=sel;if(given(i))return;
-  if(COOP()){
-    const cur=val(i);if(cur&&cur===+R.solution[i])return;
-    if(d&&noteMode){if(!cur){notes[i]^=1<<d;renderGame();}return;}
-    if(!d){if(cur)rref.child('cells/'+i).remove();else{notes[i]=0;renderGame();}return;}
-    if(d===cur)return;
-    notes[i]=0;rref.child('cells/'+i).set({v:d,p:pid});
-    if(d!==+R.solution[i]){const n=wrongs()+1,u={['wrongs/'+pid]:n,streak:0};if(n>=maxW())u['outAt/'+pid]=now();rref.update(u);}
-    else onCorrect(i);
-  }else{
-    if(d&&noteMode){if(!mine[i]){notes[i]^=1<<d;renderGame();}return;}
-    if(d&&d===mine[i])return;
-    mine[i]=d;if(d)notes[i]=0;
-    rref.child('boards/'+pid).set(mine.join(''));
-    if(d&&d!==+R.solution[i])rref.child('wrongs/'+pid).transaction(v=>(v||0)+1);
-    else if(d)onCorrect(i);
-    claimWin();
-    renderGame();
-  }
-}
-function claimWin(){
-  if(!COOP()&&mine.join('')===R.solution)
-    rref.child('winner').transaction(w=>w?undefined:pid,(e,ok)=>{if(ok){addScore(100);finish('win');}});
-}
-function finish(result,extra){
-  if(completing)return;completing=true;
-  rref.child('result').transaction(r=>r?undefined:result,(e,ok)=>{
-    if(!ok)return;
-    rref.update(Object.assign({status:'done',elapsed:now()-R.startAt},extra||{}));
-    if(result==='win'&&COOP())rref.child('scores').transaction(cur=>{cur=cur||{};for(const k of Object.keys(R.players||{}))cur[k]=(cur[k]||0)+50;return cur;});
-  });
-}
-/* ---------- Gợi ý, tặng mạng ---------- */
-const giftsUsed=()=>(R.gifts&&R.gifts[pid])||0;
-const hintsUsed=()=>(R.hints&&R.hints[pid])||0;
-function renderExtras(){
-  const hb=$('#hint'),g=$('#gift'),pl=R.status==='playing'&&now()>=R.startAt;
-  const canHint=R.diff!=='master';
-  hb.hidden=!canHint;
-  if(canHint){const left=HINT_MAX-hintsUsed();hb.textContent='Gợi ý ('+left+')';hb.disabled=!pl||isOut()||left<=0;}
-  const ps=R.players||{},others=Object.keys(ps).filter(k=>k!==pid);
-  if(R.status==='done'){g.hidden=true;return;}
-  g.hidden=false;
-  const left=GIFT_MAX-giftsUsed(),mw=maxW(),w=R.wrongs||{};
-  const canGive=pl&&!isOut()&&wrongs()<mw-1&&left>0;
-  g.innerHTML='<small>♥ Tặng tim: đưa 1 tim của bạn cho bạn chơi (còn '+left+'/'+GIFT_MAX+' lần)</small>'+(others.length?others.map(k=>
-    `<button class="ghost" data-gift="${k}"${canGive&&(w[k]||0)>0?'':' disabled'}>♥ Tặng ${esc(ps[k].name)}</button>`).join(''):'<button class="ghost" disabled>♥ Chưa có bạn chơi cùng phòng</button>');
-}
-function giveLife(k){
-  if(!R||!playing()||isOut()||wrongs()>=maxW()-1||giftsUsed()>=GIFT_MAX)return;
-  if(!((R.wrongs&&R.wrongs[k])||0))return;
-  rref.child('gifts/'+pid).transaction(n=>(n||0)>=GIFT_MAX?undefined:(n||0)+1,(e,ok)=>{
-    if(!ok)return;
-    rref.child('wrongs/'+k).transaction(v=>v>0?v-1:v);
-    rref.child('outAt/'+k).transaction(()=>null);
-    rref.child('wrongs/'+pid).transaction(v=>(v||0)+1);
-    toast('Bạn đã tặng 1 tim cho '+((R.players[k]||{}).name||'bạn'));
-  });
-}
-function useHint(){
-  if(!R||!playing()||isOut()||R.diff==='master'||hintsUsed()>=HINT_MAX)return;
-  let i=sel;
-  if(i<0||given(i)||val(i)===+R.solution[i]){
-    const c=[];for(let j=0;j<81;j++)if(!given(j)&&val(j)!==+R.solution[j])c.push(j);
-    if(!c.length)return;i=c[Math.random()*c.length|0];sel=i;
-  }
-  rref.child('hints/'+pid).transaction(n=>(n||0)>=HINT_MAX?undefined:(n||0)+1,(e,ok)=>{
-    if(!ok)return;
-    const v=+R.solution[i];notes[i]=0;
-    if(COOP())rref.child('cells/'+i).set({v,p:pid});
-    else{mine[i]=v;rref.child('boards/'+pid).set(mine.join(''));claimWin();}
-    floatAtCell(i,'Gợi ý');renderGame();
-  });
-}
-
-/* ---------- Pháo hoa ---------- */
-let fwKey=null,fwRun=false;
-function fireworks(){
-  if(fwRun||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const cv=$('#fw'),dpr=Math.min(2,devicePixelRatio||1);
-  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
-  const x=cv.getContext('2d');x.scale(dpr,dpr);
-  const cols=['#ffd54a','#ff5a8a','#5ad8ff','#8dff7a','#c08bff','#ffffff','#ff9a3c'],P=[];
-  let t0=performance.now(),last=t0,nextBurst=0;fwRun=true;
-  function burst(){
-    const cx=innerWidth*(.15+Math.random()*.7),cy=innerHeight*(.12+Math.random()*.42),c=cols[Math.random()*cols.length|0],n=46;
-    for(let k=0;k<n;k++){const a=k/n*6.283+Math.random()*.2,sp=2+Math.random()*3.6;
-      P.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:Math.random()<.2?'#fff':c});}
-  }
-  (function frame(t){
-    const dt=Math.min(40,t-last)/16.7;last=t;
-    x.clearRect(0,0,innerWidth,innerHeight);
-    if(t-t0<4200&&t>=nextBurst){burst();nextBurst=t+260+Math.random()*320;}
-    for(let k=P.length-1;k>=0;k--){const p=P[k];
-      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.06*dt;p.vx*=.985;p.vy*=.985;p.l-=.013*dt;
-      if(p.l<=0){P.splice(k,1);continue;}
-      x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.2,0,6.283);x.fill();}
-    x.globalAlpha=1;
-    if(t-t0<4200||P.length)requestAnimationFrame(frame);
-    else{x.clearRect(0,0,innerWidth,innerHeight);fwRun=false;}
-  })(t0);
-}
-function checkFireworks(){
-  if(R.status!=='done'||R.result!=='win')return;
-  const key=R.startAt+':'+R.round;if(fwKey===key)return;fwKey=key;
-  if(now()-(R.startAt+(R.elapsed||0))>20000)return;
-  fireworks();
-}
-
-function checkDone(){
-  if(R.status!=='playing'||completing||now()<R.startAt)return;
-  if(COOP()){
-    const o=outList();
-    if(o.length&&o.length>=needOut()){const ot=R.outAt||{};o.sort((a,b)=>(ot[b]||0)-(ot[a]||0));finish('lose',{loser:o[0]});return;}
-    for(let i=0;i<81;i++)if(val(i)!==+R.solution[i])return;
-    finish('win');
-  }else{
-    const ks=Object.keys(R.players||{}),alive=ks.filter(k=>((R.wrongs&&R.wrongs[k])||0)<maxW());
-    if(ks.length&&!alive.length){finish('none');return;}
-    if(R.mode===2&&ks.length===3&&alive.length===1){
-      const w=alive[0];
-      rref.child('winner').transaction(x=>x?undefined:w,(e,ok)=>{if(ok){rref.child('scores/'+w).transaction(v=>(v||0)+100);finish('win',{byElim:true});}});
-    }
-  }
-}
-function toggleNote(){noteMode=!noteMode;$('#note').textContent='Ghi chú: '+(noteMode?'bật':'tắt');$('#note').classList.toggle('on',noteMode);}
-
-/* ---------- Sự kiện ---------- */
-$('#create').onclick=create;
-$('#join').onclick=()=>join($('#code').value);
-$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')join($('#code').value);});
-$('#start').onclick=start;
-$('#theme').onclick=()=>{theme=ORDER[(ORDER.indexOf(theme)+1)%ORDER.length];store.set('sdk_theme2',theme);applyTheme();if(R)(R.status==='lobby'?renderLobby():renderGame());};
-$('#leave').onclick=()=>leave();
-$('#leaveG').onclick=()=>{if(R&&R.status==='playing'&&!confirm('Rời phòng giữa ván?'))return;leave();};
-$('#hint').onclick=useHint;
-$('#gift').addEventListener('click',e=>{const b=e.target.closest('[data-gift]');if(b)giveLife(b.dataset.gift);});
-const goHome=()=>{if(R){if(!confirm('Về trang chủ và rời phòng?'))return;leave();}else{show('home');setScene();}};
-$('#title').onclick=goHome;
-$('#title').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome();}});
-$('#erase').onclick=()=>setVal(0);
-$('#note').onclick=toggleNote;
-$('#copy').onclick=async()=>{const u=location.origin+location.pathname+'#'+code;
-  try{await navigator.clipboard.writeText(u);$('#copy').textContent='Đã sao chép';setTimeout(()=>$('#copy').textContent='Sao chép link',1500);}catch(e){prompt('Sao chép link này:',u);}};
-document.querySelectorAll('input[name=mode]').forEach(x=>x.addEventListener('change',()=>{if(R&&R.host===pid)rref.child('config/mode').set(+x.value);}));
-$('#diff').addEventListener('change',()=>{if(R&&R.host===pid)rref.child('config/diff').set($('#diff').value);});
-$('#ov').addEventListener('click',e=>{if(e.target.id==='again')again();if(e.target.id==='next')startGame((R.round||1)+1);if(e.target.id==='leave2')leave();});
-document.addEventListener('keydown',e=>{
-  if(!R||R.status==='lobby'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-  if(e.key>='1'&&e.key<='9')setVal(+e.key);
-  else if(e.key==='0'||e.key==='Backspace'||e.key==='Delete')setVal(0);
-  else if(e.key==='n'||e.key==='N')toggleNote();
-  else if(e.key.startsWith('Arrow')){e.preventDefault();let r=sel<0?4:sel/9|0,c=sel<0?4:sel%9;
-    if(e.key==='ArrowUp')r=Math.max(0,r-1);if(e.key==='ArrowDown')r=Math.min(8,r+1);
-    if(e.key==='ArrowLeft')c=Math.max(0,c-1);if(e.key==='ArrowRight')c=Math.min(8,c+1);sel=r*9+c;renderGame();}
-});
-
-setInterval(tick,250);
-init();
-</script>
-</body>
+      // Start the cookie verification process.
+      verifyCanSetCookies();
+    </script>
+  </body>
 </html>
