@@ -145,7 +145,7 @@ html[data-theme=glitter] .n{font:600 clamp(10px,2.8vw,14px) "Baloo 2",sans-serif
 html[data-theme=glitter] #ov{background:rgba(255,255,255,.96);color:var(--ink);border-radius:24px}
 html[data-theme=glitter] #ov .big{font:800 110px/1 "Baloo 2",sans-serif;color:var(--acc)}
 html[data-theme=glitter] #pad button{font:700 22px "Baloo 2",sans-serif;padding:3px 0;border-radius:14px}
-html[data-theme=glitter] .tools button{font-size:15px;padding:3px 2px}
+html[data-theme=glitter] .tools button{font-size:16px}
 html[data-theme=glitter] .float{font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink)}
 html[data-theme=glitter] .tt{border:3px solid var(--ink);background:#fff;color:var(--ink);font-weight:700}
 
@@ -354,9 +354,7 @@ html[data-theme=mall] .mallcol img{display:block;width:100%;height:auto;break-in
 html[data-theme=mall] .mallcol img:nth-child(odd){transform:rotate(-1deg)}
 html[data-theme=mall] .mallcol img:nth-child(even){transform:rotate(1deg)}
 html[data-theme=mall] .mallpic{display:block;position:relative;margin:0 0 12px;height:220px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#2B211B;box-shadow:0 5px 0 var(--ink)}
-html[data-theme=mall] .mallpic{width:100%}
-html[data-theme=mall] :is(.wrap,#pad,.tools){max-width:100%}
-html[data-theme=mall] .mallpic[data-o=l]{height:auto;aspect-ratio:4/3}
+html[data-theme=mall] .mallpic[data-o=l]{height:auto;aspect-ratio:4/3;max-height:320px}
 html[data-theme=mall] .mallpic[data-o=p]{height:320px}
 html[data-theme=mall] .mallpic .bk{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);object-fit:cover;filter:blur(16px) brightness(.8) saturate(1.1)}
 html[data-theme=mall] .mallpic .fg{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
@@ -387,10 +385,10 @@ html[data-theme=mall] #combo{color:var(--turq);font-weight:700}
 html[data-theme=mall] .h{color:var(--coral);font-size:28px}
 html[data-theme=mall] .h.lost{color:#E3D3BC}
 html[data-theme=mall] .pr{color:var(--ink)}
-html[data-theme=mall] .pb{background:#fff;border:2.5px solid var(--ink);border-radius:0}
-html[data-theme=mall] .pb i{border-radius:0}
+html[data-theme=mall] .pb{background:#fff;border:2.5px solid var(--ink);border-radius:99px}
+html[data-theme=mall] .pb i{border-radius:99px}
 html[data-theme=mall] #banner{background:#FFE1D8;border:3px solid var(--coral);color:#7A2318;border-radius:14px}
-html[data-theme=mall] #grid{background:var(--paper);border:4px solid var(--ink);border-radius:0;box-shadow:0 6px 0 var(--ink)}
+html[data-theme=mall] #grid{background:var(--paper);border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink)}
 html[data-theme=mall] .cell{font:700 clamp(18px,5.6vw,26px) "Baloo 2",system-ui,sans-serif;color:var(--ink);border:1px solid var(--line)}
 html[data-theme=mall] .cell.rb{border-bottom:3px solid var(--ink)}
 html[data-theme=mall] .cell.cb{border-right:3px solid var(--ink)}
@@ -401,15 +399,14 @@ html[data-theme=mall] .cell.given{color:var(--ink);font-weight:800}
 html[data-theme=mall] .cell.err{background:#FFC9BE;color:#B3261E}
 html[data-theme=mall] .st{color:#E08A00;text-shadow:none}
 html[data-theme=mall] .n{font:600 clamp(10px,2.8vw,14px) "Baloo 2",sans-serif;color:var(--mut)}
-html[data-theme=mall] #ov{background:rgba(255,253,248,.96);color:var(--ink);border-radius:0}
+html[data-theme=mall] #ov{background:rgba(255,253,248,.96);color:var(--ink);border-radius:16px}
 html[data-theme=mall] #ov .big{font:800 110px/1 "Baloo 2",sans-serif;color:var(--coral)}
-html[data-theme=mall] #pad button{font:800 22px "Baloo 2",sans-serif;padding:0;border-radius:0;aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center}
-html[data-theme=mall] .tools button{background:var(--paper);color:var(--ink);font-size:15px;padding:3px 2px;border-radius:0}
+html[data-theme=mall] #pad button{font:800 22px "Baloo 2",sans-serif;padding:3px 0;border-radius:12px}
+html[data-theme=mall] .tools button{background:var(--paper);color:var(--ink);font-size:17px}
 html[data-theme=mall] .tools button.on{background:var(--sage);color:#fff}
 html[data-theme=mall] #gift small{color:var(--ink)}
 html[data-theme=mall] .float{font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink)}
 html[data-theme=mall] .tt{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;border-radius:14px}
-html[data-theme=mall] :is(h1,#theme,button,input[type=text],select,.card,.opt,.chip,#timer,.hud,#prog,#banner,.mallpic,.mallcol img,.tt,#grid,#ov,.pb,.pb i,#pad button,.tools button){border-radius:0!important}
 </style>
 </head>
 <body>
@@ -446,14 +443,13 @@ html[data-theme=mall] :is(h1,#theme,button,input[type=text],select,.card,.opt,.c
     <label class="opt"><input type="radio" name="mode" value="4"><span><b>Cùng giải nhiều người</b>Không giới hạn số người, cùng điền một bảng. Luật như cùng giải, kể cả combo và ô thưởng.</span></label>
     <small id="capnote" hidden>Phòng đang có hơn 3 người nên chỉ chọn được hai chế độ nhiều người.</small>
     <label for="diff">Độ khó</label>
-    <select id="diff"><option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option><option value="master">Master (chỉ cho 18 số)</option></select>
+    <select id="diff"><option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option></select>
     <details><summary>Luật chơi</summary><ul>
       <li>Mọi chế độ: +10 điểm mỗi ô đúng, +20 khi hoàn thành một hàng, cột hoặc khối. Chơi 2 ván, tổng điểm cao nhất thắng cả phòng.</li>
       <li>Cùng giải (chế độ 1 và nhiều người): mỗi người 5 lượt sai, hơn một nửa số người hết lượt thì cả nhóm thua (phòng 3 người: 2 người). Cả nhóm điền đúng liên tiếp 3 ô thì người hết lượt được hồi 1 tim. Ô có ★ điền đúng được cả nhóm +1 tim. Cả nhóm thắng thì mỗi người +50 điểm.</li>
       <li>Thi đấu (chế độ 2 và nhiều người): mỗi người 5 lượt sai, sai 5 lần là bị loại. Ai điền đúng hết trước được +100 điểm. Thanh tiến độ cho biết ai đang dẫn, không hiện số. Phòng đủ 3 người mà 2 người bị loại thì người còn lại thắng ván ngay.</li>
       <li>Tặng mạng (mọi chế độ): đưa 1 tim của mình cho người khác, tối đa 2 tim mỗi ván, và bạn phải còn ít nhất 2 tim.</li>
-      <li>Gợi ý: điền sẵn đáp án đúng vào ô đang chọn, chỉ 1 lần mỗi người mỗi ván, ô gợi ý không được điểm. Độ khó Master không có gợi ý.</li>
-      <li>Master: đề chỉ cho sẵn 18 số, đặt ở các vị trí bất kì, vẫn chỉ có đúng một lời giải.</li></ul></details>
+      <li>Gợi ý (chỉ độ khó Khó): điền sẵn đáp án đúng vào ô đang chọn, tối đa 3 lần mỗi ván, ô gợi ý không được điểm.</li></ul></details>
     <div style="margin-top:14px"><button id="start">Bắt đầu</button><p id="wait" class="mut" hidden>Chờ chủ phòng bắt đầu ván…</p></div>
   </div>
   <button id="leave" class="ghost">Rời phòng</button>
@@ -502,17 +498,14 @@ function setScene(){
   document.documentElement.dataset.scene=sc;
   mallPic();
 }
-const MALLSET=[['voi-rung.jpg','l'],['hoi-an.jpg','p'],['quan-cafe.jpg','l'],['ban-cong.jpg','p']];
-let mallCur=null;
-function mallRandom(){let n;do{n=MALLSET[Math.random()*MALLSET.length|0];}while(mallCur&&n[0]===mallCur[0]);mallCur=n;}
+const MALLPICS={r1:['voi-rung.jpg','l'],r2:['hoi-an.jpg','p'],result1:['quan-cafe.jpg','l'],result2:['ban-cong.jpg','p']};
 function mallPic(){
-  const f=$('#mallpic'),sc=document.documentElement.dataset.scene,m=/^(r|result)\d$/.test(sc)?(mallCur||(mallRandom(),mallCur)):null;
+  const f=$('#mallpic'),m=MALLPICS[document.documentElement.dataset.scene];
   if(theme!=='mall'||!m){f.hidden=true;f.querySelectorAll('img').forEach(i=>i.removeAttribute('src'));return;}
   f.dataset.o=m[1];f.hidden=false;
   f.querySelectorAll('img').forEach(i=>{if(i.getAttribute('src')!==m[0])i.setAttribute('src',m[0]);});
 }
 function mallWall(){
-  document.querySelectorAll('.mallcol').forEach(c=>{const k=[...c.children];for(let i=k.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[k[i],k[j]]=[k[j],k[i]];}k.forEach(x=>c.appendChild(x));});
   document.querySelectorAll('.mallcol img').forEach(i=>{
     if(theme==='mall'){if(i.getAttribute('src')!==i.dataset.src){i.style.display='';i.setAttribute('src',i.dataset.src);}}
     else i.removeAttribute('src');});
@@ -525,21 +518,6 @@ function applyTheme(){
   setScene();mallWall();mallPic();
 }
 const REMOVE={easy:45,medium:51,hard:56};
-/* Master: 3 đề 17 số có đúng một lời giải; mỗi ván thêm 1 số bất kì, rồi xáo hàng, cột, chữ số để thành đề 18 số mới */
-const MASTER=[['000000010400000000020000000000050407008000300001090000300400200050100000000806000','693784512487512936125963874932651487568247391741398625319475268856129743274836159'],['000000012000035000000600070700000300000400800100000000000120000080000040050000600','673894512912735486845612973798261354526473891134589267469128735287356149351947628'],['000000000000003085001020000000507000004000100090000000500000073002010000000040009','987654321246173985351928746128537694634892157795461832519286473472319568863745219']];
-function genMaster(){
-  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
-  const [bp,bs]=MASTER[Math.random()*MASTER.length|0],dg=sh([1,2,3,4,5,6,7,8,9]),tr=Math.random()<.5;
-  const q=bp.split('').map(Number),emp=[];q.forEach((v,i)=>{if(!v)emp.push(i);});
-  const e=emp[Math.random()*emp.length|0];q[e]=+bs[e];
-  const ord=()=>sh([0,1,2]).flatMap(b=>sh([0,1,2]).map(k=>b*3+k)),rm=ord(),cm=ord(),p=[],s=[];
-  for(let r=0;r<9;r++)for(let c=0;c<9;c++){
-    const a=rm[r],b=cm[c],i=tr?b*9+a:a*9+b;
-    p.push(q[i]?dg[q[i]-1]:0);s.push(dg[+bs[i]-1]);
-  }
-  return{p:p.join(''),s:s.join('')};
-}
-
 let db,rref,code,R=null,off=0,sel=-1,noteMode=false,notes=[],mine=[],gameKey=null,completing=false,lastOv='',prev=null,prevLives=null;
 let pid=store.get('sdk_pid');if(!pid){pid='p'+Math.random().toString(36).slice(2,11);store.set('sdk_pid',pid);}
 const now=()=>Date.now()+off;
@@ -558,7 +536,6 @@ function search(g,lim,rand,out){
   g[best]=0;return t;
 }
 function gen(diff){
-  if(diff==='master')return genMaster();
   const out=[];search(Array(81).fill(0),1,true,out);const s=out[0];
   const p=s.split('').map(Number),ord=[...Array(81).keys()].sort(()=>Math.random()-.5);
   let rm=0;for(const i of ord){if(rm>=REMOVE[diff])break;const v=p[i];p[i]=0;if(search(p.slice(),2,false)===1)rm++;else p[i]=v;}
@@ -646,7 +623,7 @@ const playing=()=>R.status==='playing'&&now()>=R.startAt;
 const wrongs=()=>(R.wrongs&&R.wrongs[pid])||0;
 const COOP=()=>R.mode===1||R.mode===4;
 const maxW=()=>5;
-const GIFT_MAX=2,HINT_MAX=1;
+const GIFT_MAX=2,HINT_MAX=3;
 const isOut=()=>wrongs()>=maxW();
 const outList=()=>Object.keys(R.players||{}).filter(k=>((R.wrongs&&R.wrongs[k])||0)>=maxW());
 const needOut=()=>Math.floor(Object.keys(R.players||{}).length/2)+1;
@@ -665,11 +642,10 @@ const addScore=n=>rref.child('scores/'+pid).transaction(v=>(v||0)+n);
 const sameUnit=(a,b)=>(a/9|0)===(b/9|0)||a%9===b%9||((a/9|0)/3|0)===((b/9|0)/3|0)&&((a%9)/3|0)===((b%9)/3|0);
 
 function newGame(){
-  mallRandom();gameKey=R.startAt;prev=null;prevLives=null;prevUnits=null;cele={};prevW=null;prevStars=0;prevSc=null;bumpUntil={};document.querySelectorAll('.float').forEach(x=>x.remove());notes=Array(81).fill(0);sel=-1;noteMode=false;completing=false;lastOv='';
+  gameKey=R.startAt;prev=null;prevLives=null;prevUnits=null;cele={};prevW=null;prevStars=0;prevSc=null;bumpUntil={};document.querySelectorAll('.float').forEach(x=>x.remove());notes=Array(81).fill(0);sel=-1;noteMode=false;completing=false;lastOv='';
   const b=!COOP()&&R.boards&&R.boards[pid];
   mine=(b||R.puzzle).split('').map(Number);
   $('#note').textContent='Ghi chú: tắt';$('#note').classList.remove('on');
-  mallPic();
 }
 function buildGrid(){
   const g=$('#grid');
@@ -830,16 +806,16 @@ const giftsUsed=()=>(R.gifts&&R.gifts[pid])||0;
 const hintsUsed=()=>(R.hints&&R.hints[pid])||0;
 function renderExtras(){
   const hb=$('#hint'),g=$('#gift'),pl=R.status==='playing'&&now()>=R.startAt;
-  const canHint=R.diff!=='master';
-  hb.hidden=!canHint;
-  if(canHint){const left=HINT_MAX-hintsUsed();hb.textContent='Gợi ý ('+left+')';hb.disabled=!pl||isOut()||left<=0;}
+  const hard=R.diff==='hard';
+  hb.hidden=!hard;
+  if(hard){const left=HINT_MAX-hintsUsed();hb.textContent='Gợi ý ('+left+')';hb.disabled=!pl||isOut()||left<=0;}
   const ps=R.players||{},others=Object.keys(ps).filter(k=>k!==pid);
-  if(R.status==='done'){g.hidden=true;return;}
+  if(!others.length||R.status==='done'){g.hidden=true;return;}
   g.hidden=false;
   const left=GIFT_MAX-giftsUsed(),mw=maxW(),w=R.wrongs||{};
   const canGive=pl&&!isOut()&&wrongs()<mw-1&&left>0;
-  g.innerHTML='<small>♥ Tặng tim: đưa 1 tim của bạn cho bạn chơi (còn '+left+'/'+GIFT_MAX+' lần)</small>'+(others.length?others.map(k=>
-    `<button class="ghost" data-gift="${k}"${canGive&&(w[k]||0)>0?'':' disabled'}>♥ Tặng ${esc(ps[k].name)}</button>`).join(''):'<button class="ghost" disabled>♥ Chưa có bạn chơi cùng phòng</button>');
+  g.innerHTML='<small>Tặng 1 tim cho bạn chơi (còn '+left+'/'+GIFT_MAX+' lần)</small>'+others.map(k=>
+    `<button class="ghost" data-gift="${k}"${canGive&&(w[k]||0)>0?'':' disabled'}>♥ ${esc(ps[k].name)}</button>`).join('');
 }
 function giveLife(k){
   if(!R||!playing()||isOut()||wrongs()>=maxW()-1||giftsUsed()>=GIFT_MAX)return;
@@ -853,7 +829,7 @@ function giveLife(k){
   });
 }
 function useHint(){
-  if(!R||!playing()||isOut()||R.diff==='master'||hintsUsed()>=HINT_MAX)return;
+  if(!R||!playing()||isOut()||R.diff!=='hard'||hintsUsed()>=HINT_MAX)return;
   let i=sel;
   if(i<0||given(i)||val(i)===+R.solution[i]){
     const c=[];for(let j=0;j<81;j++)if(!given(j)&&val(j)!==+R.solution[j])c.push(j);
@@ -949,7 +925,6 @@ document.addEventListener('keydown',e=>{
     if(e.key==='ArrowUp')r=Math.max(0,r-1);if(e.key==='ArrowDown')r=Math.min(8,r+1);
     if(e.key==='ArrowLeft')c=Math.max(0,c-1);if(e.key==='ArrowRight')c=Math.min(8,c+1);sel=r*9+c;renderGame();}
 });
-
 setInterval(tick,250);
 init();
 </script>
