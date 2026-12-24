@@ -6,7 +6,7 @@
 <title>Master Sudoku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Baloo+2:wght@500;700;800&family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Baloo+2:wght@500;600;700;800&family=Lora:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#2433ff;--blue2:#4b5bff;--yel:#ffe600;--mut:#9aa3ff;--err:#ff2d55;--pel:#ffb8ae}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -100,72 +100,7 @@ details ul{margin:6px 0 0;padding-left:20px}details li{margin:3px 0}
 /* Ẩn các thành phần mùa lễ hội ở 4 giao diện cũ */
 .s-only,.s-top-noel,.s-top-ny,.s-icon-l,.s-icon-r,#s-players,#s-stats,#s-bottom-noel,#s-bottom-ny,#noel-snow,#ny-confetti{display:none}
 
-/* ===== Nền chung của giao diện sáng (Linh Chi) ===== */
-html[data-theme=glitter] body{background:var(--bg) fixed;color:var(--ink);font:500 19px/1.3 "Baloo 2",system-ui,sans-serif}
-html[data-theme=glitter] .px{font-family:"Baloo 2",system-ui,sans-serif}
-html[data-theme=glitter] h1 .px{font-size:38px;font-weight:800;color:#fff;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 5px 0 var(--ink)}
-html[data-theme=glitter] h1 .sub{font-size:26px;font-weight:700;color:#fff;text-shadow:0 2px 0 var(--ink)}
-html[data-theme=glitter] h1::after{height:9px;border-radius:5px;border:2px solid var(--ink);background:linear-gradient(90deg,var(--s1) 0 33%,var(--s2) 33% 66%,var(--s3) 66%)}
-html[data-theme=glitter] h2{font:800 30px/1.1 "Baloo 2",sans-serif;color:var(--acc)}
-html[data-theme=glitter] .card{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-html[data-theme=glitter] label{color:var(--ink);font-weight:700}
-html[data-theme=glitter] input[type=text],html[data-theme=glitter] select{font-size:20px;font-weight:500;background:var(--soft);color:var(--ink);border:3px solid var(--ink);border-radius:16px}
-html[data-theme=glitter] input[type=radio]{accent-color:var(--acc)}
-html[data-theme=glitter] button{font-size:20px;font-weight:700;padding:3px 20px;background:var(--btn);color:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
-html[data-theme=glitter] button:active:not(:disabled){box-shadow:0 1px 0 var(--ink)}
-html[data-theme=glitter] button.ghost{background:#fff;color:var(--ink)}
-html[data-theme=glitter] button.on{background:var(--on);color:#fff;border-color:var(--ink)}
-html[data-theme=glitter] button:focus-visible,html[data-theme=glitter] .cell:focus-visible,html[data-theme=glitter] input:focus-visible,html[data-theme=glitter] select:focus-visible{outline:3px solid #f0b400}
-html[data-theme=glitter] .msg{color:var(--errc);font-weight:700}
-html[data-theme=glitter] .or,html[data-theme=glitter] small,html[data-theme=glitter] .mut{color:var(--mut)}
-html[data-theme=glitter] .code{font:800 32px "Baloo 2",sans-serif;color:var(--acc);letter-spacing:.1em}
-html[data-theme=glitter] #plist li{border-bottom:2px dashed var(--optbd)}
-html[data-theme=glitter] i.dot{border:2px solid var(--ink)}
-html[data-theme=glitter] .opt{border:3px solid var(--optbd);background:var(--optbg);color:var(--ink)}
-html[data-theme=glitter] .opt b{color:var(--acc);font-size:21px;font-weight:800}
-html[data-theme=glitter] details summary{color:var(--acc);font-weight:700}
-html[data-theme=glitter] .chip{background:#fff;border:2.5px solid var(--ink);color:var(--ink);font-weight:600}
-html[data-theme=glitter] .sc{font:800 16px "Baloo 2",sans-serif;color:var(--acc)}
-html[data-theme=glitter] #timer{font:800 22px "Baloo 2",sans-serif;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:0 14px}
-html[data-theme=glitter] .hud{color:#fff;font-weight:700;text-shadow:0 2px 0 var(--ink)}
-html[data-theme=glitter] #combo{color:#fff}
-html[data-theme=glitter] .h{color:var(--heart);font-size:32px;text-shadow:0 2px 0 var(--ink)}
-html[data-theme=glitter] .h.lost{color:var(--lost)}
-html[data-theme=glitter] #banner{background:#fff;border:3px solid var(--errc);color:#8e1b1b;font-weight:600}
-html[data-theme=glitter] .pr{color:#fff;font-weight:700;text-shadow:0 2px 0 var(--ink)}
-html[data-theme=glitter] .pb{border:2.5px solid var(--ink);background:#fff}
-html[data-theme=glitter] #grid{background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-html[data-theme=glitter] .cell{font:700 clamp(18px,5.6vw,28px) "Baloo 2",system-ui,sans-serif;color:var(--ink);border:1px solid var(--line)}
-html[data-theme=glitter] .cell.rb{border-bottom:3px solid var(--ink)}
-html[data-theme=glitter] .cell.cb{border-right:3px solid var(--ink)}
-html[data-theme=glitter] .cell.peer{background:var(--peer)}
-html[data-theme=glitter] .cell.same{background:var(--same)}
-html[data-theme=glitter] .cell.sel{background:var(--sel);box-shadow:inset 0 0 0 3px var(--ink)}
-html[data-theme=glitter] .cell.given{color:var(--ink);font-weight:800}
-html[data-theme=glitter] .cell.err{background:var(--errbg);color:var(--errc)}
-html[data-theme=glitter] .st{color:#f5a300;text-shadow:none}
-html[data-theme=glitter] .n{font:600 clamp(10px,2.8vw,14px) "Baloo 2",sans-serif;color:var(--note)}
-html[data-theme=glitter] #ov{background:rgba(255,255,255,.96);color:var(--ink);border-radius:24px}
-html[data-theme=glitter] #ov .big{font:800 110px/1 "Baloo 2",sans-serif;color:var(--acc)}
-html[data-theme=glitter] #pad button{font:700 22px "Baloo 2",sans-serif;padding:3px 0;border-radius:14px}
-html[data-theme=glitter] .tools button{font-size:15px;padding:3px 2px}
-html[data-theme=glitter] .float{font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink)}
-html[data-theme=glitter] .tt{border:3px solid var(--ink);background:#fff;color:var(--ink);font-weight:700}
 
-/* ===== Giao diện "Linh Chi" (ô vuông không bo góc) ===== */
-html[data-theme=glitter]{--ink:#4a2b3a;--acc:#d6457a;--btn:#ef6f98;--on:#9b6bd6;--soft:#fff7fa;--line:#ead2db;--peer:#fbebf1;--same:#f6d9e4;--sel:#ffe0ea;--mut:#8a6577;--note:#a98396;--heart:#ff4f81;--lost:#e3cbd4;--optbd:#efcfdb;--optbg:#fff8fb;--errbg:#ffd0d8;--errc:#c62828;--bg:linear-gradient(180deg,#c9c9cf 0%,#e3dde1 32%,#f2c3cf 70%,#f19ab0 100%);--s1:#cfcfd6;--s2:#f4a9bf;--s3:#e3c4f2}
-html[data-theme=glitter] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 12 -6.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:glitA 3.5s ease-in-out infinite alternate}
-html[data-theme=glitter] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='410' height='410'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 12 -6.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:glitB 5s ease-in-out infinite alternate}
-@keyframes glitA{from{opacity:.35}to{opacity:.95}}
-@keyframes glitB{from{opacity:.95}to{opacity:.3}}
-html[data-theme=glitter] .card{background:rgba(255,255,255,.86);border:3px solid #fff;box-shadow:0 8px 22px rgba(160,70,110,.28),inset 0 0 0 1px #e8bfce}
-html[data-theme=glitter] h1 .px{text-shadow:-2px -2px 0 #4a2b3a,2px -2px 0 #4a2b3a,-2px 2px 0 #4a2b3a,2px 2px 0 #4a2b3a,0 5px 0 #4a2b3a,0 0 18px #fff}
-html[data-theme=glitter] .hud,html[data-theme=glitter] .pr,html[data-theme=glitter] #combo{color:var(--ink);text-shadow:none}
-html[data-theme=glitter] .h{text-shadow:none}
-html[data-theme=glitter] #grid{border-radius:0;border-width:3px;box-shadow:0 8px 22px rgba(160,70,110,.3)}
-html[data-theme=glitter] #ov{border-radius:0;background:rgba(255,255,255,.95)}
-html[data-theme=glitter] #pad button,html[data-theme=glitter] .tools button{border-radius:0}
-html[data-theme=glitter] #banner,html[data-theme=glitter] .pb,html[data-theme=glitter] .pb i{border-radius:0}
 
 /* ===== Giao diện "Hiên An" (ảnh của người dùng) ===== */
 img.scene{display:none}
@@ -433,26 +368,26 @@ html[data-theme=mall] :is(h1,#theme,button,input[type=text],select,.card,.opt,.c
 @keyframes windowBlink{0%,75%,100%{opacity:.88}85%{opacity:.25}}
 
 /* ===== Khung chung cho 2 giao diện mùa lễ hội (Noel & Tết 2027) ===== */
-html:is([data-theme=noel],[data-theme=newyear2027]) body{font:600 18px/1.35 "Fredoka","Baloo 2",system-ui,sans-serif;overflow-x:hidden}
+html:is([data-theme=noel],[data-theme=newyear2027]) body{font:600 18px/1.35 "Baloo 2",system-ui,sans-serif;overflow-x:hidden}
 html:is([data-theme=noel],[data-theme=newyear2027]) #app{padding:0 0 0;max-width:480px;min-height:100vh;display:flex;flex-direction:column}
 html:is([data-theme=noel],[data-theme=newyear2027]) #home,
 html:is([data-theme=noel],[data-theme=newyear2027]) #lobby,
 html:is([data-theme=noel],[data-theme=newyear2027]) #game{margin:0 12px}
 html:is([data-theme=noel],[data-theme=newyear2027]) .top{padding:2px 12px 6px;flex-direction:column;align-items:center;gap:4px;position:relative}
 html:is([data-theme=noel],[data-theme=newyear2027]) .s-theme-row{display:flex;width:100%;justify-content:flex-end;margin-bottom:0}
-html:is([data-theme=noel],[data-theme=newyear2027]) #theme{font:700 13px "Fredoka","Baloo 2",sans-serif;padding:2px 12px;margin:0;border-radius:999px;border:2px solid var(--s-gold);background:rgba(0,0,0,.28);color:var(--s-gold);box-shadow:none}
+html:is([data-theme=noel],[data-theme=newyear2027]) #theme{font:700 13px "Baloo 2",sans-serif;padding:2px 12px;margin:0;border-radius:999px;border:2px solid var(--s-gold);background:rgba(0,0,0,.28);color:var(--s-gold);box-shadow:none}
 html:is([data-theme=noel],[data-theme=newyear2027]) h1{width:100%;justify-content:center;align-items:center;margin:2px 0 6px;padding:0 56px;position:relative;min-height:52px}
 html:is([data-theme=noel],[data-theme=newyear2027]) h1::after{display:none}
-html:is([data-theme=noel],[data-theme=newyear2027]) h1 .px{font:700 clamp(20px,5.8vw,31px)/1.05 "Fredoka","Baloo 2",sans-serif;color:var(--s-gold);text-shadow:0 3px 0 rgba(0,0,0,.38);animation:goldGlow 3.2s ease-in-out infinite;text-align:center}
+html:is([data-theme=noel],[data-theme=newyear2027]) h1 .px{font:700 clamp(20px,5.8vw,31px)/1.05 "Baloo 2",sans-serif;color:var(--s-gold);text-shadow:0 3px 0 rgba(0,0,0,.38);animation:goldGlow 3.2s ease-in-out infinite;text-align:center}
 html:is([data-theme=noel],[data-theme=newyear2027]) .s-icon-l{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);pointer-events:none}
 html:is([data-theme=noel],[data-theme=newyear2027]) .s-icon-r{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
 html:is([data-theme=noel],[data-theme=newyear2027]) .card{background:var(--s-card);color:var(--s-ink);border:3px solid var(--s-gold);border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.22)}
-html:is([data-theme=noel],[data-theme=newyear2027]) h2{font:700 24px/1.15 "Fredoka","Baloo 2",sans-serif;color:var(--s-accent)}
+html:is([data-theme=noel],[data-theme=newyear2027]) h2{font:700 24px/1.15 "Baloo 2",sans-serif;color:var(--s-accent)}
 html:is([data-theme=noel],[data-theme=newyear2027]) label{color:var(--s-ink);font-weight:700}
 html:is([data-theme=noel],[data-theme=newyear2027]) input[type=text],
-html:is([data-theme=noel],[data-theme=newyear2027]) select{font:600 17px "Fredoka","Baloo 2",sans-serif;background:#fff;color:var(--s-ink);border:2px solid var(--s-boxline);border-radius:4px}
+html:is([data-theme=noel],[data-theme=newyear2027]) select{font:600 17px "Baloo 2",sans-serif;background:#fff;color:var(--s-ink);border:2px solid var(--s-boxline);border-radius:4px}
 html:is([data-theme=noel],[data-theme=newyear2027]) input[type=radio]{accent-color:var(--s-accent)}
-html:is([data-theme=noel],[data-theme=newyear2027]) button{font:700 17px "Fredoka","Baloo 2",sans-serif;padding:6px 20px;border-radius:4px;border:0;background:var(--s-btn);color:var(--s-btn-ink);box-shadow:0 3px 0 var(--s-btn-sh)}
+html:is([data-theme=noel],[data-theme=newyear2027]) button{font:700 17px "Baloo 2",sans-serif;padding:6px 20px;border-radius:4px;border:0;background:var(--s-btn);color:var(--s-btn-ink);box-shadow:0 3px 0 var(--s-btn-sh)}
 html:is([data-theme=noel],[data-theme=newyear2027]) button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--s-btn-sh)}
 html:is([data-theme=noel],[data-theme=newyear2027]) button.ghost{background:#fff;color:var(--s-ink);border:2px solid var(--s-boxline);box-shadow:none}
 html:is([data-theme=noel],[data-theme=newyear2027]) button.on{background:var(--s-gold);color:#12143A;border-color:var(--s-gold)}
@@ -460,10 +395,10 @@ html:is([data-theme=noel],[data-theme=newyear2027]) .msg{color:#C62828;font-weig
 html:is([data-theme=noel],[data-theme=newyear2027]) .or,
 html:is([data-theme=noel],[data-theme=newyear2027]) small,
 html:is([data-theme=noel],[data-theme=newyear2027]) .mut{color:var(--s-mut)}
-html:is([data-theme=noel],[data-theme=newyear2027]) .code{font:700 30px "Fredoka","Baloo 2",sans-serif;color:var(--s-accent);letter-spacing:.12em}
+html:is([data-theme=noel],[data-theme=newyear2027]) .code{font:700 30px "Baloo 2",sans-serif;color:var(--s-accent);letter-spacing:.12em}
 html:is([data-theme=noel],[data-theme=newyear2027]) #plist li{border-bottom:1.5px dashed var(--s-line)}
 html:is([data-theme=noel],[data-theme=newyear2027]) .opt{border:2px solid var(--s-line);border-radius:6px;background:rgba(0,0,0,.02);color:var(--s-ink)}
-html:is([data-theme=noel],[data-theme=newyear2027]) .opt b{color:var(--s-accent);font:700 18px "Fredoka","Baloo 2",sans-serif}
+html:is([data-theme=noel],[data-theme=newyear2027]) .opt b{color:var(--s-accent);font:700 18px "Baloo 2",sans-serif}
 html:is([data-theme=noel],[data-theme=newyear2027]) details summary{color:var(--s-accent);font-weight:700}
 
 /* Ẩn bar/hud cũ và hiện 3 thẻ người chơi + 3 hộp trạng thái giống hệt bản thiết kế */
@@ -482,7 +417,7 @@ html:is([data-theme=noel],[data-theme=newyear2027]) #banner{background:#fff;colo
 
 /* Lưới Sudoku */
 html:is([data-theme=noel],[data-theme=newyear2027]) #grid{background:var(--s-grid-bg);border:5px solid var(--s-gold);border-radius:0;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-html:is([data-theme=noel],[data-theme=newyear2027]) .cell{font:700 clamp(17px,5.2vw,24px) "Fredoka","Baloo 2",sans-serif;color:var(--s-ink);border:1px solid var(--s-line)}
+html:is([data-theme=noel],[data-theme=newyear2027]) .cell{font:700 clamp(17px,5.2vw,24px) "Baloo 2",sans-serif;color:var(--s-ink);border:1px solid var(--s-line)}
 html:is([data-theme=noel],[data-theme=newyear2027]) .cell.rb{border-bottom:2.5px solid var(--s-boxline)}
 html:is([data-theme=noel],[data-theme=newyear2027]) .cell.cb{border-right:2.5px solid var(--s-boxline)}
 html:is([data-theme=noel],[data-theme=newyear2027]) .cell.peer{background:var(--s-peer)}
@@ -491,30 +426,30 @@ html:is([data-theme=noel],[data-theme=newyear2027]) .cell.sel{background:var(--s
 html:is([data-theme=noel],[data-theme=newyear2027]) .cell.given{color:var(--s-ink);font-weight:700}
 html:is([data-theme=noel],[data-theme=newyear2027]) .cell.err{background:#FAD1D1;color:#991B1B}
 html:is([data-theme=noel],[data-theme=newyear2027]) .st{color:#D97706;text-shadow:none;font-size:11px;animation:starTwinkle 2.2s ease-in-out infinite}
-html:is([data-theme=noel],[data-theme=newyear2027]) .n{font:600 clamp(9px,2.5vw,12px) "Fredoka","Baloo 2",sans-serif;color:var(--s-mut)}
+html:is([data-theme=noel],[data-theme=newyear2027]) .n{font:600 clamp(9px,2.5vw,12px) "Baloo 2",sans-serif;color:var(--s-mut)}
 html:is([data-theme=noel],[data-theme=newyear2027]) #ov{border-radius:0;background:var(--s-ov-bg);color:#fff}
 html:is([data-theme=noel],[data-theme=newyear2027]) #ov h2{color:var(--s-gold);font-size:26px}
-html:is([data-theme=noel],[data-theme=newyear2027]) #ov .big{font:700 96px/1 "Fredoka","Baloo 2",sans-serif;color:var(--s-gold)}
+html:is([data-theme=noel],[data-theme=newyear2027]) #ov .big{font:700 96px/1 "Baloo 2",sans-serif;color:var(--s-gold)}
 html:is([data-theme=noel],[data-theme=newyear2027]) #ov .mut,html:is([data-theme=noel],[data-theme=newyear2027]) #ov small{color:rgba(255,255,255,.78)}
 
 /* Bàn phím 5x2 (1-5 / 6-9 + Gợi ý) */
 html:is([data-theme=noel],[data-theme=newyear2027]) #pad{grid-template-columns:repeat(5,1fr);gap:6px;margin:10px auto 8px;max-width:468px}
-html:is([data-theme=noel],[data-theme=newyear2027]) #pad button{height:44px;padding:0;border:0;border-radius:3px;font:700 18px "Fredoka","Baloo 2",sans-serif;background:var(--s-btn);color:var(--s-btn-ink);box-shadow:0 3px 0 var(--s-btn-sh)}
+html:is([data-theme=noel],[data-theme=newyear2027]) #pad button{height:44px;padding:0;border:0;border-radius:3px;font:700 18px "Baloo 2",sans-serif;background:var(--s-btn);color:var(--s-btn-ink);box-shadow:0 3px 0 var(--s-btn-sh)}
 html:is([data-theme=noel],[data-theme=newyear2027]) #pad button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--s-btn-sh)}
 html:is([data-theme=noel],[data-theme=newyear2027]) #s-padhint{display:flex;align-items:center;justify-content:center;font-size:15px!important}
 html:is([data-theme=noel],[data-theme=newyear2027]) #hint{display:none!important}
 
 /* 3 hộp trạng thái dưới bàn phím: Timer | Combo | ★ sao */
 html:is([data-theme=noel],[data-theme=newyear2027]) #s-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 auto 8px;max-width:468px}
-html:is([data-theme=noel],[data-theme=newyear2027]) .s-stbox{height:38px;border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 15px "Fredoka","Baloo 2",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+html:is([data-theme=noel],[data-theme=newyear2027]) .s-stbox{height:38px;border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 15px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 html:is([data-theme=noel],[data-theme=newyear2027]) #s-timer{background:var(--s-st-tbg);color:#fff;border:2px solid var(--s-gold)}
 html:is([data-theme=noel],[data-theme=newyear2027]) #s-combo{background:var(--s-st-cbg);color:#fff}
 html:is([data-theme=noel],[data-theme=newyear2027]) #s-stars{background:var(--s-card);color:var(--s-ink)}
 
-html:is([data-theme=noel],[data-theme=newyear2027]) .tools button{font:700 13px "Fredoka","Baloo 2",sans-serif;padding:5px 4px;border-radius:3px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none}
+html:is([data-theme=noel],[data-theme=newyear2027]) .tools button{font:700 13px "Baloo 2",sans-serif;padding:5px 4px;border-radius:3px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none}
 html:is([data-theme=noel],[data-theme=newyear2027]) .tools button.on{background:var(--s-gold);color:#12143A;border-color:var(--s-gold)}
 html:is([data-theme=noel],[data-theme=newyear2027]) #gift small{color:rgba(255,255,255,.88);font-size:13px}
-html:is([data-theme=noel],[data-theme=newyear2027]) .float{font:700 20px "Fredoka","Baloo 2",sans-serif;color:var(--s-gold);text-shadow:0 2px 0 rgba(0,0,0,.75)}
+html:is([data-theme=noel],[data-theme=newyear2027]) .float{font:700 20px "Baloo 2",sans-serif;color:var(--s-gold);text-shadow:0 2px 0 rgba(0,0,0,.75)}
 html:is([data-theme=noel],[data-theme=newyear2027]) .tt{border:2px solid var(--s-gold);background:#111827;color:#FDE68A;font-weight:700;border-radius:999px;font-size:15px;padding:4px 16px}
 html:is([data-theme=noel],[data-theme=newyear2027]) .s-bottom-wrap{margin-top:auto;padding-top:10px;width:100%;pointer-events:none;overflow:hidden}
 html:is([data-theme=noel],[data-theme=newyear2027]) .s-bottom-wrap svg{width:100%;height:auto;display:block}
@@ -740,7 +675,7 @@ html[data-theme=newyear2027] .s-top-ny b{width:10px;height:14px;border-radius:0 
         <g style="transform-box:fill-box;transform-origin:95% 50%;animation:ribbonWave 1.6s ease-in-out infinite">
           <polygon points="0,3 14,3 14,23 0,23 7,13" fill="#DB2777"/>
           <rect x="8" y="3" width="106" height="20" rx="2" fill="#F472B6" stroke="#FBCFE8" stroke-width=".8"/>
-          <text x="61" y="16.5" text-anchor="middle" fill="#12143A" style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:10.6px;letter-spacing:.03em">HAPPY NEW YEAR</text>
+          <text x="61" y="16.5" text-anchor="middle" fill="#12143A" style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:10.6px;letter-spacing:.03em">HAPPY NEW YEAR</text>
           <line x1="114" y1="7" x2="140" y2="12" stroke="#FDE68A" stroke-width="1.2"/>
           <line x1="114" y1="19" x2="140" y2="14" stroke="#FDE68A" stroke-width="1.2"/>
         </g>
@@ -823,7 +758,7 @@ html[data-theme=newyear2027] .s-top-ny b{width:10px;height:14px;border-radius:0 
     </g>
 
     <!-- Chữ 2027 & 2 ngôi sao -->
-    <g transform="translate(190,68)"><g style="transform-box:fill-box;transform-origin:center;animation:yearPulse 2.4s ease-in-out infinite"><text x="0" y="0" text-anchor="middle" fill="#FCD34D" stroke="#12143A" stroke-width="4" paint-order="stroke fill" style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:25px;letter-spacing:.05em">2027</text></g></g>
+    <g transform="translate(190,68)"><g style="transform-box:fill-box;transform-origin:center;animation:yearPulse 2.4s ease-in-out infinite"><text x="0" y="0" text-anchor="middle" fill="#FCD34D" stroke="#12143A" stroke-width="4" paint-order="stroke fill" style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:25px;letter-spacing:.05em">2027</text></g></g>
     <g transform="translate(143,74)"><g style="transform-box:fill-box;transform-origin:center;animation:starTwinkle 2.1s infinite"><path d="M0,-12 L3.2,-3.2 L12,0 L3.2,3.2 L0,12 L-3.2,3.2 L-12,0 L-3.2,-3.2 Z" fill="#FCD34D"/></g></g>
     <g transform="translate(237,74)"><g style="transform-box:fill-box;transform-origin:center;animation:starTwinkle 2.4s infinite -.9s"><path d="M0,-12 L3.2,-3.2 L12,0 L3.2,3.2 L0,12 L-3.2,3.2 L-12,0 L-3.2,-3.2 Z" fill="#FCD34D"/></g></g>
 
@@ -873,14 +808,13 @@ const PCS={
   noel:['#B3262E','#1E7A56','#C88A04','#2F6FD0','#7A55C9','#D95D39','#0F766E','#9D174D'],
   newyear2027:['#B81D5A','#5B45D6','#0D9488','#D97706','#2563EB','#DB2777','#65A30D','#7C3AED'],
   mall:['#D64532','#1B8F88','#7A55C9','#2F6FD0','#D9800F','#3C8C4A','#C93A86','#8A5A3A'],
-  glitter:['#d6336c','#6f4cc4','#0f8b8d','#e08600','#2f6fd0','#4f9d3a','#9a6b4f','#b3267a'],
   terra:['#B5472A','#2F6B3A','#8A5E00','#2C4F7C','#7A3B6E','#2F7F7A','#6B4A3A','#B03060'],
   memory:['#B3202A','#2B6F96','#B07400','#3E7C4A','#7A3B6E','#1F8A83','#C25B2A','#5A5FA8']
 },
-THEMES={noel:'Noel',newyear2027:'Tết Dương lịch 2027',mall:'Đồng mall core',memory:'Khánh Chi',glitter:'Linh Chi',terra:'Hiên An'},
+THEMES={noel:'Noel',newyear2027:'Tết Dương lịch 2027',mall:'Đồng mall core',memory:'Khánh Chi',terra:'Hiên An'},
 ORDER=Object.keys(THEMES),ROUNDS=2;
 const PC=[...PCS.noel];
-let theme=store.get('sdk_theme2');if(!THEMES[theme])theme='noel';
+let theme=store.get('sdk_theme3');if(!THEMES[theme])theme='noel';
 
 const NOEL_TREE_SVG=`<svg viewBox="0 0 56 64" style="width:46px;height:46px;transform-origin:28px 56px;animation:noelTreeSway 3.6s ease-in-out infinite"><rect x="24" y="48" width="8" height="10" rx="1.5" fill="#7C4A2D"/><polygon points="28,12 10,36 46,36" fill="#2E7D54"/><polygon points="28,22 7,49 49,49" fill="#3B9A67"/><circle cx="22" cy="30" r="2.6" fill="#E63946"/><circle cx="34" cy="34" r="2.4" fill="#FCD34D"/><circle cx="19" cy="43" r="2.8" fill="#FCD34D"/><circle cx="31" cy="44" r="2.6" fill="#E63946"/><circle cx="39" cy="43" r="2.3" fill="#67E8F9"/><path d="M28 3 L30.6 8.5 L36.6 9.3 L32.2 13.4 L33.3 19.3 L28 16.4 L22.7 19.3 L23.8 13.4 L19.4 9.3 L25.4 8.5 Z" fill="#FCD34D" style="transform-box:fill-box;transform-origin:center;animation:starTwinkle 2.2s ease-in-out infinite"/></svg>`;
 const NOEL_BELL_SVG=`<svg viewBox="0 0 60 60" style="width:46px;height:46px;transform-origin:30px 10px;animation:noelBellSwing 2.5s ease-in-out infinite"><circle cx="30" cy="49" r="5" fill="#B45309"/><path d="M18 28 C18 16,42 16,42 28 L49 44 C50 46,48 48,45 48 L15 48 C12 48,10 46,11 44 Z" fill="#F6CF65"/><ellipse cx="23" cy="14" rx="7" ry="4.5" transform="rotate(-18 23 14)" fill="#D63B43"/><ellipse cx="37" cy="14" rx="7" ry="4.5" transform="rotate(18 37 14)" fill="#D63B43"/><circle cx="30" cy="14" r="3.8" fill="#B3262E"/></svg>`;
@@ -1332,7 +1266,7 @@ $('#create').onclick=create;
 $('#join').onclick=()=>join($('#code').value);
 $('#code').addEventListener('keydown',e=>{if(e.key==='Enter')join($('#code').value);});
 $('#start').onclick=start;
-$('#theme').onclick=()=>{theme=ORDER[(ORDER.indexOf(theme)+1)%ORDER.length];store.set('sdk_theme2',theme);applyTheme();if(R)(R.status==='lobby'?renderLobby():renderGame());};
+$('#theme').onclick=()=>{theme=ORDER[(ORDER.indexOf(theme)+1)%ORDER.length];store.set('sdk_theme3',theme);applyTheme();if(R)(R.status==='lobby'?renderLobby():renderGame());};
 $('#leave').onclick=()=>leave();
 $('#leaveG').onclick=()=>{if(R&&R.status==='playing'&&!confirm('Rời phòng giữa ván?'))return;leave();};
 $('#hint').onclick=useHint;
